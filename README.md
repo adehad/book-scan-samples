@@ -11,6 +11,9 @@ Real pages for testing scan clean-up software such as [ScanTailor](https://githu
 | `scans/` | The source files, byte for byte as downloaded |
 | `samples.json` | One entry per scan: size, source, rights, SHA-256, tags, and `turn_ccw`, the degrees to turn it counter-clockwise until the text is upright |
 | `overview.jpg` | All the scans, in the order of `samples.json` |
+| `bent-pages/` | A tool that bends flat pages into open-book scans |
+
+The tool also writes the exact place of every point of the page, so you can measure how well software flattens it. See [its README](bent-pages/README.md).
 
 Most files are camera originals from the Internet Archive. They still show the scanner bed, the cover and part of the facing page, and they lie on their side. The Archive presses pages under glass, so they are nearly flat. The microfilm pages curl slightly. The two `curled` photos show a thick book held open by hand.
 

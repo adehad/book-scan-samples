@@ -1,0 +1,21 @@
+{
+  "name": "bent-pages",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bend flat pages into open-book scans with exact ground truth",
+  "type": "module",
+  "bin": {
+    "bent-pages": "src/cli.ts"
+  },
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.5.0",
+    "typescript": "^7.1.2"
+  }
+}
