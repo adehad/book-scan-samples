@@ -1,6 +1,6 @@
 # Book scan samples
 
-Real pages for testing scan clean-up software such as [ScanTailor](https://github.com/adehad/py-scantailor): page splitting, deskewing, content detection, dewarping and black and white output.
+33 real scans for testing scan clean-up software such as [ScanTailor](https://github.com/adehad/py-scantailor): page splitting, deskewing, content detection, dewarping and output.
 
 ![Every scan, turned upright](overview.jpg)
 
@@ -9,26 +9,69 @@ Real pages for testing scan clean-up software such as [ScanTailor](https://githu
 | Folder or file | Contents |
 | --- | --- |
 | `scans/` | The source files, byte for byte as downloaded |
-| `samples.json` | One entry per scan: size, source, rights, SHA-256, tags, and `turn_ccw`, the degrees to turn it counter-clockwise until the text is upright |
+| `samples.json` | One entry per scan, described below |
+| `prepare.py` | Converts the scans to upright TIFF files |
 | `overview.jpg` | All the scans, in the order of `samples.json` |
 | `bent-pages/` | A tool that bends flat pages into open-book scans |
 
-The tool also writes the exact place of every point of the page, so you can measure how well software flattens it. See [its README](bent-pages/README.md).
+`bent-pages` also writes the exact place of every point of the page, so you can measure how well software flattens it. See [its README](bent-pages/README.md).
 
-Most files are camera originals from the Internet Archive. They still show the scanner bed, the cover and part of the facing page, and they lie on their side. The Archive presses pages under glass, so they are nearly flat. The microfilm pages curl slightly. The two `curled` photos show a thick book held open by hand.
+## Use the scans
 
-The Internet Archive's metadata says 300 dpi for these books, but the pages measure closer to 600. Set the resolution yourself.
+Many programs cannot open JPEG 2000 files. This writes TIFF files that they can, with the resolution set:
+
+```bash
+uv run prepare.py out --max-dpi 200
+uv run prepare.py out music cover
+```
+
+`--max-dpi` shrinks each scan by a whole factor, but not below that resolution. The newspaper is 24 inches tall, so process it on its own if your software gives every page the same sheet size.
+
+| Field in `samples.json` | Meaning |
+| --- | --- |
+| `turn_ccw` | Degrees to turn the stored pixels counter-clockwise until the page is upright. If your software applies `exif_orientation` itself, don't apply both |
+| `dpi` | Resolution to assume. It comes from the source where that states one, and is an estimate for the phone photos |
+| `pages` | Pages a correct page split gives. Part of a facing page doesn't count |
+| `exercises` | What the scan is here to test |
+| `tags` | What the scan shows, such as `spread`, `halftone`, `right-to-left` or `strong-curl` |
+| `sha256`, `download`, `item`, `rights` | Checksum, source and rights of the file |
+
+There are no expected results yet for skew angles or content boxes. For geometry with an exact answer, use `bent-pages`.
+
+## What the scans are like
+
+- **Camera originals.** Most are from the Internet Archive. They still show the scanner bed and part of the facing page, and they lie on their side. The pages are pressed under glass, so they are nearly flat.
+- **Spreads.** Two flatbed scans, one phone photo and one pair of colour prints. `map-across-fold` looks like a spread but is a single picture.
+- **Curl.** `curled-left`, `photo-page` and `photo-manuscript-spread` are hand-held photos of curved pages.
+- **One book.** `plain-*` and `run-*` are five pages of the same book.
+
+## Not covered
+
+- a table or plate printed sideways in an upright book
+- a flatbed spread with a tilted spine
+- a run of eight or more pages in order
 
 ## Add a scan
 
-Any Internet Archive book with a file named `ID_orig_jp2.tar` has camera originals. This address returns one page without the rest of the archive:
+Add a scan only if it shows something the others do not. Any Internet Archive book with a file named `ID_orig_jp2.tar` has camera originals. This address returns one page without the rest of the archive:
 
 ```text
 https://archive.org/download/ID/ID_orig_jp2.tar/ID_orig_jp2%2FID_orig_0030.jp2
 ```
 
-Search for more with `format:"Single Page Original JP2 Tar"`. Add the file to `scans/` unchanged and describe it in `samples.json`. Only add a scan whose book is out of copyright or whose licence allows sharing, and say which in `rights`.
+Search for more with `format:"Single Page Original JP2 Tar"`. Add the file to `scans/` unchanged and describe it in `samples.json`. The book must be out of copyright, or its licence must allow sharing. Say which in `rights`.
 
 ## Rights
 
-The books were published before 1931, so they are in the public domain in the United States. Check the rules where you live. The `curled` photos are by Matt Zucker, from [page_dewarp](https://github.com/mzucker/page_dewarp), under the [MIT licence](scans/curled-LICENSE.txt).
+`rights` in `samples.json` gives the terms of each scan. All the works date from before 1931, except `curled-left`, whose edition is unknown. Works published before 1931 are in the public domain in the United States. Check the rules where you live.
+
+These files have a licence that asks for credit:
+
+| Scan | Credit | Licence |
+| --- | --- | --- |
+| `curled-left` | Matt Zucker, from [page_dewarp](https://github.com/mzucker/page_dewarp) | [MIT](scans/curled-LICENSE.txt) |
+| `flatbed-spread` | Kevin Desmond (TrouvéInventor), from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:1887_auxanoscope_adapt%C3%A9_pour_la_Ligue_d%27Enseignement.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `photo-manuscript-spread` | Daniel Case, from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:12th-century_vellum_book_at_NYBG%27s_Mertz_Library.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `newspaper` | Louisville daily journal, from the [Internet Archive](https://archive.org/details/xt7ksn012f65) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+`overview.jpg` contains small copies of all of them.

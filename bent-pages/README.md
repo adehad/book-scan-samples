@@ -19,7 +19,7 @@ bun test
 
 One `--page` makes a single page, two make a left and a right page. If both are the same URL, the right page continues one screen further down.
 
-Images can be PNG, JPEG, WebP or TIFF. Convert the JP2 files in `../scans` first, for example with Pillow, and crop them to one upright page.
+Images can be PNG, JPEG, WebP or TIFF. Convert the JP2 files in `../scans` with `../prepare.py` first, and crop them to one page.
 
 | Output | Contents |
 | --- | --- |

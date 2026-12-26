@@ -5,6 +5,9 @@
     "width": 6000,
     "height": 4000,
     "turn_ccw": 90,
+    "dpi": 300,
+    "pages": 1,
+    "exercises": "Ordinary text on a dark scanner bed",
     "exif_orientation": null,
     "title": "The history of two cases of ulcerated cancer of the mamma",
     "year": 1794,
@@ -15,7 +18,8 @@
     "tags": [
       "camera-original",
       "dark-surround",
-      "deckle-edge"
+      "deckle-edge",
+      "show-through"
     ]
   },
   {
@@ -24,6 +28,9 @@
     "width": 6000,
     "height": 4000,
     "turn_ccw": 270,
+    "dpi": 300,
+    "pages": 1,
+    "exercises": "The other side of the same leaf",
     "exif_orientation": null,
     "title": "The history of two cases of ulcerated cancer of the mamma",
     "year": 1794,
@@ -34,7 +41,76 @@
     "tags": [
       "camera-original",
       "dark-surround",
-      "facing-page"
+      "deckle-edge",
+      "show-through"
+    ]
+  },
+  {
+    "name": "run-title",
+    "file": "scans/run-title.jp2",
+    "width": 6000,
+    "height": 4000,
+    "turn_ccw": 270,
+    "dpi": 300,
+    "pages": 1,
+    "exercises": "Title page of the same book as the plain pages, for size and margins across a book",
+    "exif_orientation": null,
+    "title": "The history of two cases of ulcerated cancer of the mamma",
+    "year": 1794,
+    "rights": "Public Domain Mark, Wellcome Library",
+    "item": "https://archive.org/details/b30369629",
+    "download": "https://archive.org/download/b30369629/b30369629_orig_jp2.tar/b30369629_orig_jp2%2Fb30369629_orig_0001.jp2",
+    "sha256": "f85029a90f69867188a8c8abd4b7f88d7cff05951ab08f121afc3761bb35e92f",
+    "tags": [
+      "camera-original",
+      "dark-surround",
+      "deckle-edge",
+      "stamp"
+    ]
+  },
+  {
+    "name": "run-dedication",
+    "file": "scans/run-dedication.jp2",
+    "width": 6000,
+    "height": 4000,
+    "turn_ccw": 270,
+    "dpi": 300,
+    "pages": 1,
+    "exercises": "Little text in the middle of the page",
+    "exif_orientation": null,
+    "title": "The history of two cases of ulcerated cancer of the mamma",
+    "year": 1794,
+    "rights": "Public Domain Mark, Wellcome Library",
+    "item": "https://archive.org/details/b30369629",
+    "download": "https://archive.org/download/b30369629/b30369629_orig_jp2.tar/b30369629_orig_jp2%2Fb30369629_orig_0003.jp2",
+    "sha256": "979808ad6a97e09487a6eff0fd02ee0744c8f6a076f62c3e0cd868a95b87cc50",
+    "tags": [
+      "camera-original",
+      "dark-surround",
+      "deckle-edge"
+    ]
+  },
+  {
+    "name": "run-preface",
+    "file": "scans/run-preface.jp2",
+    "width": 6000,
+    "height": 4000,
+    "turn_ccw": 270,
+    "dpi": 300,
+    "pages": 1,
+    "exercises": "Short lines, and pages of the same book",
+    "exif_orientation": null,
+    "title": "The history of two cases of ulcerated cancer of the mamma",
+    "year": 1794,
+    "rights": "Public Domain Mark, Wellcome Library",
+    "item": "https://archive.org/details/b30369629",
+    "download": "https://archive.org/download/b30369629/b30369629_orig_jp2.tar/b30369629_orig_jp2%2Fb30369629_orig_0007.jp2",
+    "sha256": "3bafe87882fbba9b67f98f67e3e41ae5bae6e10481acfac62a749b0e34200c88",
+    "tags": [
+      "camera-original",
+      "dark-surround",
+      "deckle-edge",
+      "show-through"
     ]
   },
   {
@@ -43,6 +119,9 @@
     "width": 4608,
     "height": 3072,
     "turn_ccw": 90,
+    "dpi": 300,
+    "pages": 1,
+    "exercises": "Tan paper on a white bed, a small book in a large frame",
     "exif_orientation": null,
     "title": "The English physician enlarged",
     "year": 1799,
@@ -54,7 +133,7 @@
       "camera-original",
       "light-surround",
       "tan-paper",
-      "facing-page"
+      "part-of-facing-page"
     ]
   },
   {
@@ -63,6 +142,9 @@
     "width": 6000,
     "height": 4000,
     "turn_ccw": 90,
+    "dpi": 360,
+    "pages": 1,
+    "exercises": "Halftone picture beside text, column rule",
     "exif_orientation": null,
     "title": "The Times history of the war, volume 20",
     "year": 1919,
@@ -72,9 +154,10 @@
     "sha256": "06c0c2ad9288551a671ed227c4f84e8955a714cf279441ab96e60cd8270a1552",
     "tags": [
       "camera-original",
+      "dark-surround",
       "halftone",
       "two-columns",
-      "dark-surround"
+      "part-of-facing-page"
     ]
   },
   {
@@ -83,6 +166,9 @@
     "width": 6000,
     "height": 4000,
     "turn_ccw": 270,
+    "dpi": 360,
+    "pages": 1,
+    "exercises": "Dark halftone picture above text",
     "exif_orientation": null,
     "title": "The Times history of the war, volume 20",
     "year": 1919,
@@ -92,9 +178,58 @@
     "sha256": "544a46bd1db001af7033b271a9ad475eb67405e5f773ed6af15da2844b7024ad",
     "tags": [
       "camera-original",
+      "dark-surround",
       "halftone",
       "two-columns",
-      "facing-page"
+      "part-of-facing-page"
+    ]
+  },
+  {
+    "name": "engraving",
+    "file": "scans/engraving.jp2",
+    "width": 4368,
+    "height": 2912,
+    "turn_ccw": 270,
+    "dpi": 400,
+    "pages": 1,
+    "exercises": "Line engravings with labels between lines of text",
+    "exif_orientation": null,
+    "title": "Anatomy: descriptive and surgical",
+    "year": 1858,
+    "rights": "Published before 1931",
+    "item": "https://archive.org/details/anatomydescripti1858gray",
+    "download": "https://archive.org/download/anatomydescripti1858gray/anatomydescripti1858gray_orig_jp2.tar/anatomydescripti1858gray_orig_jp2%2Fanatomydescripti1858gray_orig_0205.jp2",
+    "sha256": "844e69f457b6acb269f964373e1881255b2efe68d40cd7fc60d450051746f8d4",
+    "tags": [
+      "camera-original",
+      "dark-surround",
+      "line-engraving",
+      "part-of-facing-page"
+    ]
+  },
+  {
+    "name": "colour-diagrams",
+    "file": "scans/colour-diagrams.jp2",
+    "width": 4368,
+    "height": 2912,
+    "turn_ccw": 90,
+    "dpi": 300,
+    "pages": 1,
+    "exercises": "Flat colours mixed with text",
+    "exif_orientation": null,
+    "title": "The first six books of the elements of Euclid",
+    "year": 1847,
+    "rights": "Published before 1931",
+    "item": "https://archive.org/details/firstsixbooksofe00byrn",
+    "download": "https://archive.org/download/firstsixbooksofe00byrn/firstsixbooksofe00byrn_orig_jp2.tar/firstsixbooksofe00byrn_orig_jp2%2Ffirstsixbooksofe00byrn_orig_0080.jp2",
+    "sha256": "2222e16c1a0d4eecab12a02f7ec00fe8f111cf3134f1db7de867034af3d6f326",
+    "tags": [
+      "camera-original",
+      "dark-surround",
+      "colour",
+      "diagrams",
+      "foxing",
+      "part-of-facing-page"
     ]
   },
   {
@@ -102,7 +237,10 @@
     "file": "scans/arabic-script-columns.jp2",
     "width": 4368,
     "height": 2912,
-    "turn_ccw": 270,
+    "turn_ccw": 90,
+    "dpi": 400,
+    "pages": 1,
+    "exercises": "Dots of letters against despeckling, frame, column rule",
     "exif_orientation": null,
     "title": "Ahter-i kebir",
     "year": 1893,
@@ -112,10 +250,13 @@
     "sha256": "2048f9908a496f17cd8e845494171b1ce094c2381e166fd02e1337bb9728428a",
     "tags": [
       "camera-original",
+      "dark-surround",
       "arabic-script",
       "framed",
+      "two-columns",
       "tan-paper",
-      "thick-book"
+      "right-to-left",
+      "page-block"
     ]
   },
   {
@@ -123,7 +264,10 @@
     "file": "scans/arabic-script-margin-notes.jp2",
     "width": 4368,
     "height": 2912,
-    "turn_ccw": 90,
+    "turn_ccw": 270,
+    "dpi": 400,
+    "pages": 1,
+    "exercises": "Text outside the frame, tan paper",
     "exif_orientation": null,
     "title": "Mujarrabt",
     "year": 1878,
@@ -133,10 +277,37 @@
     "sha256": "7142ee8545c2fd4e8792cf20026376dc16cc1e062f944e59e76d3fc03d7b583a",
     "tags": [
       "camera-original",
+      "dark-surround",
       "arabic-script",
       "framed",
       "margin-notes",
-      "tan-paper"
+      "tan-paper",
+      "right-to-left",
+      "part-of-facing-page"
+    ]
+  },
+  {
+    "name": "vertical-japanese",
+    "file": "scans/vertical-japanese.jp2",
+    "width": 5616,
+    "height": 3744,
+    "turn_ccw": 270,
+    "dpi": 500,
+    "pages": 1,
+    "exercises": "Deskew without horizontal lines of text",
+    "exif_orientation": null,
+    "title": "Tanpen shosetsu Meiji bunko",
+    "year": 1893,
+    "rights": "Published before 1931",
+    "item": "https://archive.org/details/tanpenshosetsume468800",
+    "download": "https://archive.org/download/tanpenshosetsume468800/tanpenshosetsume468800_orig_jp2.tar/tanpenshosetsume468800_orig_jp2%2Ftanpenshosetsume468800_orig_0060.jp2",
+    "sha256": "56415904472bfa4eb454ab1ce2d0b279452a47fdfff15164b022c9146f7fb6dd",
+    "tags": [
+      "camera-original",
+      "dark-surround",
+      "vertical-text",
+      "framed",
+      "right-to-left"
     ]
   },
   {
@@ -145,6 +316,9 @@
     "width": 6000,
     "height": 4000,
     "turn_ccw": 90,
+    "dpi": 300,
+    "pages": 1,
+    "exercises": "Small dense text in three scripts, frame",
     "exif_orientation": null,
     "title": "A trilingual dictionary",
     "year": 1865,
@@ -156,66 +330,8 @@
       "camera-original",
       "dense-text",
       "framed",
-      "thick-book"
-    ]
-  },
-  {
-    "name": "music",
-    "file": "scans/music.jp2",
-    "width": 5616,
-    "height": 3744,
-    "turn_ccw": 90,
-    "exif_orientation": null,
-    "title": "The Anglican hymn book",
-    "year": 1871,
-    "rights": "Published before 1931",
-    "item": "https://archive.org/details/anglican00lond",
-    "download": "https://archive.org/download/anglican00lond/anglican00lond_orig_jp2.tar/anglican00lond_orig_jp2%2Fanglican00lond_orig_0150.jp2",
-    "sha256": "38138cef7ab4d7ac47b4c928aeb587b57f7f18e6a504462bed16639898111201",
-    "tags": [
-      "camera-original",
-      "music",
-      "thin-lines",
-      "facing-page"
-    ]
-  },
-  {
-    "name": "colour-diagrams",
-    "file": "scans/colour-diagrams.jp2",
-    "width": 4368,
-    "height": 2912,
-    "turn_ccw": 90,
-    "exif_orientation": null,
-    "title": "The first six books of the elements of Euclid",
-    "year": 1847,
-    "rights": "Published before 1931",
-    "item": "https://archive.org/details/firstsixbooksofe00byrn",
-    "download": "https://archive.org/download/firstsixbooksofe00byrn/firstsixbooksofe00byrn_orig_jp2.tar/firstsixbooksofe00byrn_orig_jp2%2Ffirstsixbooksofe00byrn_orig_0080.jp2",
-    "sha256": "2222e16c1a0d4eecab12a02f7ec00fe8f111cf3134f1db7de867034af3d6f326",
-    "tags": [
-      "camera-original",
-      "colour",
-      "diagrams"
-    ]
-  },
-  {
-    "name": "bible-blackletter",
-    "file": "scans/bible-blackletter.jp2",
-    "width": 4368,
-    "height": 2912,
-    "turn_ccw": 270,
-    "exif_orientation": null,
-    "title": "The Bible",
-    "year": 1606,
-    "rights": "Published before 1931",
-    "item": "https://archive.org/details/bible00lond",
-    "download": "https://archive.org/download/bible00lond/bible00lond_orig_jp2.tar/bible00lond_orig_jp2%2Fbible00lond_orig_0501.jp2",
-    "sha256": "21d0c04123f0bcca495e9e146ae29218486d18b737fbf244481318804a3ce3df",
-    "tags": [
-      "camera-original",
-      "dense-text",
-      "two-columns",
-      "light-surround"
+      "page-block",
+      "part-of-facing-page"
     ]
   },
   {
@@ -224,6 +340,9 @@
     "width": 4368,
     "height": 2912,
     "turn_ccw": 90,
+    "dpi": 400,
+    "pages": 1,
+    "exercises": "Small dense text that starts near the edge",
     "exif_orientation": null,
     "title": "The general armory of England, Scotland, Ireland, and Wales",
     "year": 1884,
@@ -233,9 +352,106 @@
     "sha256": "4c421adb63008d89dae8399c260e73e600f4efb7d29e9df08069a49484039448",
     "tags": [
       "camera-original",
+      "dark-surround",
       "dense-text",
       "two-columns",
-      "thick-book"
+      "page-block"
+    ]
+  },
+  {
+    "name": "bible-blackletter",
+    "file": "scans/bible-blackletter.jp2",
+    "width": 4368,
+    "height": 2912,
+    "turn_ccw": 270,
+    "dpi": 400,
+    "pages": 1,
+    "exercises": "Heavy type, column rule, notes in both margins",
+    "exif_orientation": null,
+    "title": "The Bible",
+    "year": 1606,
+    "rights": "Published before 1931",
+    "item": "https://archive.org/details/bible00lond",
+    "download": "https://archive.org/download/bible00lond/bible00lond_orig_jp2.tar/bible00lond_orig_jp2%2Fbible00lond_orig_0501.jp2",
+    "sha256": "21d0c04123f0bcca495e9e146ae29218486d18b737fbf244481318804a3ce3df",
+    "tags": [
+      "camera-original",
+      "light-surround",
+      "dense-text",
+      "two-columns",
+      "margin-notes",
+      "part-of-facing-page"
+    ]
+  },
+  {
+    "name": "music",
+    "file": "scans/music.jp2",
+    "width": 5616,
+    "height": 3744,
+    "turn_ccw": 90,
+    "dpi": 500,
+    "pages": 1,
+    "exercises": "Thin staff lines on a flat page, which dewarping must leave flat",
+    "exif_orientation": null,
+    "title": "The Anglican hymn book",
+    "year": 1871,
+    "rights": "Published before 1931",
+    "item": "https://archive.org/details/anglican00lond",
+    "download": "https://archive.org/download/anglican00lond/anglican00lond_orig_jp2.tar/anglican00lond_orig_jp2%2Fanglican00lond_orig_0150.jp2",
+    "sha256": "38138cef7ab4d7ac47b4c928aeb587b57f7f18e6a504462bed16639898111201",
+    "tags": [
+      "camera-original",
+      "dark-surround",
+      "music",
+      "thin-lines",
+      "part-of-facing-page"
+    ]
+  },
+  {
+    "name": "typewritten",
+    "file": "scans/typewritten.jp2",
+    "width": 5616,
+    "height": 3744,
+    "turn_ccw": 270,
+    "dpi": 350,
+    "pages": 1,
+    "exercises": "Faint typewriter strokes in a red frame",
+    "exif_orientation": null,
+    "title": "The measurement of synchronous impedance (thesis)",
+    "year": 1908,
+    "rights": "Published before 1931",
+    "item": "https://archive.org/details/measurementofsyn00step",
+    "download": "https://archive.org/download/measurementofsyn00step/measurementofsyn00step_orig_jp2.tar/measurementofsyn00step_orig_jp2%2Fmeasurementofsyn00step_orig_0017.jp2",
+    "sha256": "43e915ea6cda1bcd2720ac9c7d1e2033bbb82bc4c30dc575b827d04ee6b34271",
+    "tags": [
+      "camera-original",
+      "dark-surround",
+      "typewritten",
+      "faint-strokes",
+      "framed"
+    ]
+  },
+  {
+    "name": "handwritten",
+    "file": "scans/handwritten.jp2",
+    "width": 6000,
+    "height": 4000,
+    "turn_ccw": 90,
+    "dpi": 300,
+    "pages": 1,
+    "exercises": "Uneven lines of handwriting",
+    "exif_orientation": null,
+    "title": "John Bishop King: diary 1855-1866",
+    "year": 1855,
+    "rights": "Public Domain Mark, Wellcome Library",
+    "item": "https://archive.org/details/b18591711",
+    "download": "https://archive.org/download/b18591711/b18591711_orig_jp2.tar/b18591711_orig_jp2%2Fb18591711_orig_0030.jp2",
+    "sha256": "8d9f41eb69f0b360b54e1f25316be198e6ac14352169eb192575d369fb2c11d3",
+    "tags": [
+      "camera-original",
+      "dark-surround",
+      "handwritten",
+      "ragged-lines"
     ]
   },
   {
@@ -244,6 +460,9 @@
     "width": 5616,
     "height": 3744,
     "turn_ccw": 90,
+    "dpi": 350,
+    "pages": 1,
+    "exercises": "Blank page with faint show-through",
     "exif_orientation": null,
     "title": "The measurement of synchronous impedance (thesis)",
     "year": 1908,
@@ -253,7 +472,9 @@
     "sha256": "c65879f29bde12f28c682b2cafe0313805e6759f48a94cc657eeb6c21e7fb9b4",
     "tags": [
       "camera-original",
-      "thesis"
+      "dark-surround",
+      "blank",
+      "show-through"
     ]
   },
   {
@@ -262,6 +483,9 @@
     "width": 5616,
     "height": 3744,
     "turn_ccw": 270,
+    "dpi": 350,
+    "pages": 1,
+    "exercises": "Line drawing with almost no text in a red frame",
     "exif_orientation": null,
     "title": "The measurement of synchronous impedance (thesis)",
     "year": 1908,
@@ -271,15 +495,92 @@
     "sha256": "d09dec5f967110c10bdadb70714ef977608b01ee36992b2f3cb5860147cf2631",
     "tags": [
       "camera-original",
-      "thesis"
+      "dark-surround",
+      "diagrams",
+      "framed",
+      "show-through"
     ]
   },
   {
-    "name": "film-left",
-    "file": "scans/film-left.jp2",
+    "name": "cover",
+    "file": "scans/cover.jp2",
+    "width": 4368,
+    "height": 2912,
+    "turn_ccw": 270,
+    "dpi": 300,
+    "pages": 1,
+    "exercises": "Gilt title on dark cloth, light on dark",
+    "exif_orientation": null,
+    "title": "The first six books of the elements of Euclid",
+    "year": 1847,
+    "rights": "Published before 1931",
+    "item": "https://archive.org/details/firstsixbooksofe00byrn",
+    "download": "https://archive.org/download/firstsixbooksofe00byrn/firstsixbooksofe00byrn_orig_jp2.tar/firstsixbooksofe00byrn_orig_jp2%2Ffirstsixbooksofe00byrn_orig_0001.jp2",
+    "sha256": "2bd698ea9320192396eee8cd0305a83de3229ecd4320ff836ff0af8ea67baf32",
+    "tags": [
+      "camera-original",
+      "dark-surround",
+      "cover",
+      "light-on-dark"
+    ]
+  },
+  {
+    "name": "newspaper",
+    "file": "scans/newspaper.jp2",
+    "width": 7478,
+    "height": 9723,
+    "turn_ccw": 0,
+    "dpi": 400,
+    "pages": 1,
+    "exercises": "Nine columns with rules, 73 megapixels, grey",
+    "exif_orientation": null,
+    "title": "Louisville daily journal, 6 October 1856",
+    "year": 1856,
+    "rights": "CC BY 4.0, Louisville daily journal on the Internet Archive",
+    "item": "https://archive.org/details/xt7ksn012f65",
+    "download": "https://archive.org/download/xt7ksn012f65/xt7ksn012f65_jp2.zip/xt7ksn012f65_jp2%2Fxt7ksn012f65_0000.jp2",
+    "sha256": "543d9abac5bfcd4935e6ab66641296118f6f4d4a7c02f5011d97f28e0b203600",
+    "tags": [
+      "microfilm",
+      "black-surround",
+      "newspaper",
+      "many-columns",
+      "dense-text",
+      "large"
+    ]
+  },
+  {
+    "name": "bitonal",
+    "file": "scans/bitonal.tif",
+    "width": 3926,
+    "height": 5820,
+    "turn_ccw": 0,
+    "dpi": 600,
+    "pages": 1,
+    "exercises": "1-bit input, cut close to the text, three scripts",
+    "exif_orientation": 1,
+    "title": "A dictionary, Hindustani and English",
+    "year": 1866,
+    "rights": "Published before 1931",
+    "item": "https://archive.org/details/dictionaryhindus030502mbp",
+    "download": "https://archive.org/download/dictionaryhindus030502mbp/dictionaryhindus030502mbp_tif.zip/dictionaryhindus030502mbp_tif%2Fdictionaryhindus030502mbp_0100.tif",
+    "sha256": "2ca7e18dc54312571baed78e17746db3a0f81af9a6ee03e802a23045aa482913",
+    "tags": [
+      "1-bit",
+      "tight-crop",
+      "two-columns",
+      "framed"
+    ]
+  },
+  {
+    "name": "film-text",
+    "file": "scans/film-text.jp2",
     "width": 5988,
     "height": 10225,
     "turn_ccw": 0,
+    "dpi": 800,
+    "pages": 1,
+    "exercises": "Grey microfilm, 61 megapixels, slight curl",
     "exif_orientation": null,
     "title": "Sherwin's mathematical tables",
     "year": 1742,
@@ -291,27 +592,8 @@
       "microfilm",
       "black-surround",
       "two-columns",
-      "slight-curl"
-    ]
-  },
-  {
-    "name": "film-right",
-    "file": "scans/film-right.jp2",
-    "width": 5988,
-    "height": 10129,
-    "turn_ccw": 0,
-    "exif_orientation": null,
-    "title": "Sherwin's mathematical tables",
-    "year": 1742,
-    "rights": "Published before 1931",
-    "item": "https://archive.org/details/bim_eighteenth-century_sherwins-mathematical-t_1742",
-    "download": "https://archive.org/download/bim_eighteenth-century_sherwins-mathematical-t_1742/bim_eighteenth-century_sherwins-mathematical-t_1742_jp2.zip/bim_eighteenth-century_sherwins-mathematical-t_1742_jp2%2Fbim_eighteenth-century_sherwins-mathematical-t_1742_0041.jp2",
-    "sha256": "8845c836cee310debbc2eb67d3e94e86640e8304c819223530970a58c7454bfd",
-    "tags": [
-      "microfilm",
-      "black-surround",
-      "two-columns",
-      "slight-curl"
+      "slight-curl",
+      "large"
     ]
   },
   {
@@ -320,6 +602,9 @@
     "width": 6052,
     "height": 10304,
     "turn_ccw": 0,
+    "dpi": 800,
+    "pages": 1,
+    "exercises": "Table of numbers with rules",
     "exif_orientation": null,
     "title": "Sherwin's mathematical tables",
     "year": 1742,
@@ -330,7 +615,56 @@
     "tags": [
       "microfilm",
       "black-surround",
-      "table"
+      "table",
+      "large"
+    ]
+  },
+  {
+    "name": "flatbed-spread",
+    "file": "scans/flatbed-spread.jpg",
+    "width": 4544,
+    "height": 3296,
+    "turn_ccw": 0,
+    "dpi": 400,
+    "pages": 2,
+    "exercises": "Two pages of text with a shadow at the spine",
+    "exif_orientation": 1,
+    "title": "French book with a page on the auxanoscope",
+    "year": 1887,
+    "rights": "CC BY-SA 4.0, Kevin Desmond (TrouvéInventor)",
+    "item": "https://commons.wikimedia.org/wiki/File:1887_auxanoscope_adapt%C3%A9_pour_la_Ligue_d%27Enseignement.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/8/86/1887_auxanoscope_adapt%C3%A9_pour_la_Ligue_d%27Enseignement.jpg",
+    "sha256": "037e2b275c7b9d1faa7ae370e3bf284ee94d650e1fa352f3575b37d18c551d18",
+    "tags": [
+      "flatbed",
+      "spread",
+      "spine-shadow",
+      "light-surround",
+      "line-engraving"
+    ]
+  },
+  {
+    "name": "flatbed-spread-sideways",
+    "file": "scans/flatbed-spread-sideways.jpg",
+    "width": 3352,
+    "height": 4623,
+    "turn_ccw": 90,
+    "dpi": 400,
+    "pages": 2,
+    "exercises": "Two pages with the sewing visible and pictures",
+    "exif_orientation": 1,
+    "title": "Traité d'aérostation",
+    "year": 1891,
+    "rights": "Public domain, uploaded by TrouvéInventor",
+    "item": "https://commons.wikimedia.org/wiki/File:1891_oiseau-m%C3%A9canique.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/e/e4/1891_oiseau-m%C3%A9canique.jpg",
+    "sha256": "8c762ce671a43c27fd00ed710dcd8605661e646052b7d2ba8bfa994ada1682bb",
+    "tags": [
+      "flatbed",
+      "spread",
+      "line-engraving",
+      "halftone",
+      "page-block"
     ]
   },
   {
@@ -339,6 +673,9 @@
     "width": 6808,
     "height": 5288,
     "turn_ccw": 0,
+    "dpi": 300,
+    "pages": 2,
+    "exercises": "Two pages of colour prints without text lines",
     "exif_orientation": null,
     "title": "Yachigusa, volume 15",
     "year": 1901,
@@ -353,11 +690,85 @@
     ]
   },
   {
+    "name": "map-across-fold",
+    "file": "scans/map-across-fold.jp2",
+    "width": 7952,
+    "height": 5304,
+    "turn_ccw": 180,
+    "dpi": 350,
+    "pages": 1,
+    "exercises": "One map across the fold, which should stay in one piece",
+    "exif_orientation": null,
+    "title": "Statistical atlas of the United States",
+    "year": 1903,
+    "rights": "Published before 1931",
+    "item": "https://archive.org/details/statisticalatlas00unit_1",
+    "download": "https://archive.org/download/statisticalatlas00unit_1/statisticalatlas00unit_1_orig_jp2.tar/statisticalatlas00unit_1_orig_jp2%2Fstatisticalatlas00unit_1_orig_0421.jp2",
+    "sha256": "bae69c0a5b6c8fec1bed7fce908e79b962423f8c483db891c8a555ec87cf5fa2",
+    "tags": [
+      "camera-original",
+      "dark-surround",
+      "fold-through-picture",
+      "colour"
+    ]
+  },
+  {
+    "name": "photo-manuscript-spread",
+    "file": "scans/photo-manuscript-spread.jpg",
+    "width": 3264,
+    "height": 2448,
+    "turn_ccw": 0,
+    "dpi": 300,
+    "pages": 2,
+    "exercises": "Phone photo of two curved pages with a finger in view",
+    "exif_orientation": 1,
+    "title": "Medical manuscript on vellum, about 1190",
+    "year": 1190,
+    "rights": "CC BY-SA 4.0, Daniel Case",
+    "item": "https://commons.wikimedia.org/wiki/File:12th-century_vellum_book_at_NYBG%27s_Mertz_Library.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/5/57/12th-century_vellum_book_at_NYBG%27s_Mertz_Library.jpg",
+    "sha256": "420f1982f16b2eb6eb85a5ab8dd97702ee8263a08476783f7c1fa00515988844",
+    "tags": [
+      "hand-held-photo",
+      "spread",
+      "strong-curl",
+      "handwritten",
+      "finger"
+    ]
+  },
+  {
+    "name": "photo-page",
+    "file": "scans/photo-page.jpg",
+    "width": 2160,
+    "height": 2880,
+    "turn_ccw": 0,
+    "dpi": 300,
+    "pages": 1,
+    "exercises": "Phone photo with a curl, uneven light and a colour heading",
+    "exif_orientation": 1,
+    "title": "L'Estampe et l'affiche",
+    "year": 1897,
+    "rights": "Public domain, uploaded by Ralber01",
+    "item": "https://commons.wikimedia.org/wiki/File:226_-_Copy.JPG",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/a/a1/226_-_Copy.JPG",
+    "sha256": "73792b2b687c5a9bd64e5b495ced61c5984c8c19dd3a7a42b8939b564d52994d",
+    "tags": [
+      "hand-held-photo",
+      "strong-curl",
+      "uneven-light",
+      "colour",
+      "part-of-facing-page"
+    ]
+  },
+  {
     "name": "curled-left",
     "file": "scans/curled-left.jpg",
     "width": 3264,
     "height": 2448,
     "turn_ccw": 270,
+    "dpi": 300,
+    "pages": 1,
+    "exercises": "Phone photo of a strongly curled page",
     "exif_orientation": 6,
     "title": "Boston Cooking-School Cook Book",
     "year": null,
@@ -368,26 +779,8 @@
     "tags": [
       "hand-held-photo",
       "strong-curl",
-      "tan-paper"
-    ]
-  },
-  {
-    "name": "curled-right",
-    "file": "scans/curled-right.jpg",
-    "width": 3264,
-    "height": 2448,
-    "turn_ccw": 270,
-    "exif_orientation": 6,
-    "title": "Boston Cooking-School Cook Book",
-    "year": null,
-    "rights": "Photo copyright 2016 Matt Zucker, MIT licence",
-    "item": "https://github.com/mzucker/page_dewarp",
-    "download": "https://raw.githubusercontent.com/mzucker/page_dewarp/HEAD/example_input/boston_cooking_b.jpg",
-    "sha256": "5a518c607a701c26b5e60c366df06e64c1b8124d4452d1a3d06c427c975fce38",
-    "tags": [
-      "hand-held-photo",
-      "strong-curl",
-      "tan-paper"
+      "tan-paper",
+      "page-block"
     ]
   }
 ]
