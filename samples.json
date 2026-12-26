@@ -1,0 +1,393 @@
+[
+  {
+    "name": "plain-left",
+    "file": "scans/plain-left.jp2",
+    "width": 6000,
+    "height": 4000,
+    "turn_ccw": 90,
+    "exif_orientation": null,
+    "title": "The history of two cases of ulcerated cancer of the mamma",
+    "year": 1794,
+    "rights": "Public Domain Mark, Wellcome Library",
+    "item": "https://archive.org/details/b30369629",
+    "download": "https://archive.org/download/b30369629/b30369629_orig_jp2.tar/b30369629_orig_jp2%2Fb30369629_orig_0030.jp2",
+    "sha256": "95d49f976cd89cf7adba191f0265a919a0bb0cd9c0393b3ce575b6aa782db888",
+    "tags": [
+      "camera-original",
+      "dark-surround",
+      "deckle-edge"
+    ]
+  },
+  {
+    "name": "plain-right",
+    "file": "scans/plain-right.jp2",
+    "width": 6000,
+    "height": 4000,
+    "turn_ccw": 270,
+    "exif_orientation": null,
+    "title": "The history of two cases of ulcerated cancer of the mamma",
+    "year": 1794,
+    "rights": "Public Domain Mark, Wellcome Library",
+    "item": "https://archive.org/details/b30369629",
+    "download": "https://archive.org/download/b30369629/b30369629_orig_jp2.tar/b30369629_orig_jp2%2Fb30369629_orig_0031.jp2",
+    "sha256": "716a5d07dc165e9069e98d709aa00295b57bc31e0e9cb466b079a04825fefde7",
+    "tags": [
+      "camera-original",
+      "dark-surround",
+      "facing-page"
+    ]
+  },
+  {
+    "name": "white-bed",
+    "file": "scans/white-bed.jp2",
+    "width": 4608,
+    "height": 3072,
+    "turn_ccw": 90,
+    "exif_orientation": null,
+    "title": "The English physician enlarged",
+    "year": 1799,
+    "rights": "Public Domain Mark, Royal College of Physicians, London",
+    "item": "https://archive.org/details/b28519681",
+    "download": "https://archive.org/download/b28519681/b28519681_orig_jp2.tar/b28519681_orig_jp2%2Fb28519681_orig_0030.jp2",
+    "sha256": "8a6326c7085538851f17c753b07dfc937136b494cfa38adcc81b7314a2fb91fa",
+    "tags": [
+      "camera-original",
+      "light-surround",
+      "tan-paper",
+      "facing-page"
+    ]
+  },
+  {
+    "name": "halftone-portrait",
+    "file": "scans/halftone-portrait.jp2",
+    "width": 6000,
+    "height": 4000,
+    "turn_ccw": 90,
+    "exif_orientation": null,
+    "title": "The Times history of the war, volume 20",
+    "year": 1919,
+    "rights": "Published before 1931",
+    "item": "https://archive.org/details/historyofwar0020vari",
+    "download": "https://archive.org/download/historyofwar0020vari/historyofwar0020vari_orig_jp2.tar/historyofwar0020vari_orig_jp2%2Fhistoryofwar0020vari_orig_0030.jp2",
+    "sha256": "06c0c2ad9288551a671ed227c4f84e8955a714cf279441ab96e60cd8270a1552",
+    "tags": [
+      "camera-original",
+      "halftone",
+      "two-columns",
+      "dark-surround"
+    ]
+  },
+  {
+    "name": "halftone-dark",
+    "file": "scans/halftone-dark.jp2",
+    "width": 6000,
+    "height": 4000,
+    "turn_ccw": 270,
+    "exif_orientation": null,
+    "title": "The Times history of the war, volume 20",
+    "year": 1919,
+    "rights": "Published before 1931",
+    "item": "https://archive.org/details/historyofwar0020vari",
+    "download": "https://archive.org/download/historyofwar0020vari/historyofwar0020vari_orig_jp2.tar/historyofwar0020vari_orig_jp2%2Fhistoryofwar0020vari_orig_0031.jp2",
+    "sha256": "544a46bd1db001af7033b271a9ad475eb67405e5f773ed6af15da2844b7024ad",
+    "tags": [
+      "camera-original",
+      "halftone",
+      "two-columns",
+      "facing-page"
+    ]
+  },
+  {
+    "name": "arabic-script-columns",
+    "file": "scans/arabic-script-columns.jp2",
+    "width": 4368,
+    "height": 2912,
+    "turn_ccw": 270,
+    "exif_orientation": null,
+    "title": "Ahter-i kebir",
+    "year": 1893,
+    "rights": "Published before 1931",
+    "item": "https://archive.org/details/ahterikebir0001ak",
+    "download": "https://archive.org/download/ahterikebir0001ak/ahterikebir0001ak_orig_jp2.tar/ahterikebir0001ak_orig_jp2%2Fahterikebir0001ak_orig_0301.jp2",
+    "sha256": "2048f9908a496f17cd8e845494171b1ce094c2381e166fd02e1337bb9728428a",
+    "tags": [
+      "camera-original",
+      "arabic-script",
+      "framed",
+      "tan-paper",
+      "thick-book"
+    ]
+  },
+  {
+    "name": "arabic-script-margin-notes",
+    "file": "scans/arabic-script-margin-notes.jp2",
+    "width": 4368,
+    "height": 2912,
+    "turn_ccw": 90,
+    "exif_orientation": null,
+    "title": "Mujarrabt",
+    "year": 1878,
+    "rights": "Published before 1931",
+    "item": "https://archive.org/details/mujarrabt00dayr",
+    "download": "https://archive.org/download/mujarrabt00dayr/mujarrabt00dayr_orig_jp2.tar/mujarrabt00dayr_orig_jp2%2Fmujarrabt00dayr_orig_0060.jp2",
+    "sha256": "7142ee8545c2fd4e8792cf20026376dc16cc1e062f944e59e76d3fc03d7b583a",
+    "tags": [
+      "camera-original",
+      "arabic-script",
+      "framed",
+      "margin-notes",
+      "tan-paper"
+    ]
+  },
+  {
+    "name": "dictionary",
+    "file": "scans/dictionary.jp2",
+    "width": 6000,
+    "height": 4000,
+    "turn_ccw": 90,
+    "exif_orientation": null,
+    "title": "A trilingual dictionary",
+    "year": 1865,
+    "rights": "Published before 1931",
+    "item": "https://archive.org/details/trilingualdictio0000misr",
+    "download": "https://archive.org/download/trilingualdictio0000misr/trilingualdictio0000misr_orig_jp2.tar/trilingualdictio0000misr_orig_jp2%2Ftrilingualdictio0000misr_orig_0600.jp2",
+    "sha256": "d3047720d9885b224ce6f1bccf6d9c96c1646db73ce322c5e8e73a71c38358da",
+    "tags": [
+      "camera-original",
+      "dense-text",
+      "framed",
+      "thick-book"
+    ]
+  },
+  {
+    "name": "music",
+    "file": "scans/music.jp2",
+    "width": 5616,
+    "height": 3744,
+    "turn_ccw": 90,
+    "exif_orientation": null,
+    "title": "The Anglican hymn book",
+    "year": 1871,
+    "rights": "Published before 1931",
+    "item": "https://archive.org/details/anglican00lond",
+    "download": "https://archive.org/download/anglican00lond/anglican00lond_orig_jp2.tar/anglican00lond_orig_jp2%2Fanglican00lond_orig_0150.jp2",
+    "sha256": "38138cef7ab4d7ac47b4c928aeb587b57f7f18e6a504462bed16639898111201",
+    "tags": [
+      "camera-original",
+      "music",
+      "thin-lines",
+      "facing-page"
+    ]
+  },
+  {
+    "name": "colour-diagrams",
+    "file": "scans/colour-diagrams.jp2",
+    "width": 4368,
+    "height": 2912,
+    "turn_ccw": 90,
+    "exif_orientation": null,
+    "title": "The first six books of the elements of Euclid",
+    "year": 1847,
+    "rights": "Published before 1931",
+    "item": "https://archive.org/details/firstsixbooksofe00byrn",
+    "download": "https://archive.org/download/firstsixbooksofe00byrn/firstsixbooksofe00byrn_orig_jp2.tar/firstsixbooksofe00byrn_orig_jp2%2Ffirstsixbooksofe00byrn_orig_0080.jp2",
+    "sha256": "2222e16c1a0d4eecab12a02f7ec00fe8f111cf3134f1db7de867034af3d6f326",
+    "tags": [
+      "camera-original",
+      "colour",
+      "diagrams"
+    ]
+  },
+  {
+    "name": "bible-blackletter",
+    "file": "scans/bible-blackletter.jp2",
+    "width": 4368,
+    "height": 2912,
+    "turn_ccw": 270,
+    "exif_orientation": null,
+    "title": "The Bible",
+    "year": 1606,
+    "rights": "Published before 1931",
+    "item": "https://archive.org/details/bible00lond",
+    "download": "https://archive.org/download/bible00lond/bible00lond_orig_jp2.tar/bible00lond_orig_jp2%2Fbible00lond_orig_0501.jp2",
+    "sha256": "21d0c04123f0bcca495e9e146ae29218486d18b737fbf244481318804a3ce3df",
+    "tags": [
+      "camera-original",
+      "dense-text",
+      "two-columns",
+      "light-surround"
+    ]
+  },
+  {
+    "name": "armory",
+    "file": "scans/armory.jp2",
+    "width": 4368,
+    "height": 2912,
+    "turn_ccw": 90,
+    "exif_orientation": null,
+    "title": "The general armory of England, Scotland, Ireland, and Wales",
+    "year": 1884,
+    "rights": "Marked not in copyright by the contributing library",
+    "item": "https://archive.org/details/generalarmoryofe00burk",
+    "download": "https://archive.org/download/generalarmoryofe00burk/generalarmoryofe00burk_orig_jp2.tar/generalarmoryofe00burk_orig_jp2%2Fgeneralarmoryofe00burk_orig_0700.jp2",
+    "sha256": "4c421adb63008d89dae8399c260e73e600f4efb7d29e9df08069a49484039448",
+    "tags": [
+      "camera-original",
+      "dense-text",
+      "two-columns",
+      "thick-book"
+    ]
+  },
+  {
+    "name": "thesis-left",
+    "file": "scans/thesis-left.jp2",
+    "width": 5616,
+    "height": 3744,
+    "turn_ccw": 90,
+    "exif_orientation": null,
+    "title": "The measurement of synchronous impedance (thesis)",
+    "year": 1908,
+    "rights": "Published before 1931",
+    "item": "https://archive.org/details/measurementofsyn00step",
+    "download": "https://archive.org/download/measurementofsyn00step/measurementofsyn00step_orig_jp2.tar/measurementofsyn00step_orig_jp2%2Fmeasurementofsyn00step_orig_0020.jp2",
+    "sha256": "c65879f29bde12f28c682b2cafe0313805e6759f48a94cc657eeb6c21e7fb9b4",
+    "tags": [
+      "camera-original",
+      "thesis"
+    ]
+  },
+  {
+    "name": "thesis-right",
+    "file": "scans/thesis-right.jp2",
+    "width": 5616,
+    "height": 3744,
+    "turn_ccw": 270,
+    "exif_orientation": null,
+    "title": "The measurement of synchronous impedance (thesis)",
+    "year": 1908,
+    "rights": "Published before 1931",
+    "item": "https://archive.org/details/measurementofsyn00step",
+    "download": "https://archive.org/download/measurementofsyn00step/measurementofsyn00step_orig_jp2.tar/measurementofsyn00step_orig_jp2%2Fmeasurementofsyn00step_orig_0021.jp2",
+    "sha256": "d09dec5f967110c10bdadb70714ef977608b01ee36992b2f3cb5860147cf2631",
+    "tags": [
+      "camera-original",
+      "thesis"
+    ]
+  },
+  {
+    "name": "film-left",
+    "file": "scans/film-left.jp2",
+    "width": 5988,
+    "height": 10225,
+    "turn_ccw": 0,
+    "exif_orientation": null,
+    "title": "Sherwin's mathematical tables",
+    "year": 1742,
+    "rights": "Published before 1931",
+    "item": "https://archive.org/details/bim_eighteenth-century_sherwins-mathematical-t_1742",
+    "download": "https://archive.org/download/bim_eighteenth-century_sherwins-mathematical-t_1742/bim_eighteenth-century_sherwins-mathematical-t_1742_jp2.zip/bim_eighteenth-century_sherwins-mathematical-t_1742_jp2%2Fbim_eighteenth-century_sherwins-mathematical-t_1742_0040.jp2",
+    "sha256": "9a7521cdfc89112de254d3d0c070f54cec8f95e6ecc4090ba1fa3c80e39a5618",
+    "tags": [
+      "microfilm",
+      "black-surround",
+      "two-columns",
+      "slight-curl"
+    ]
+  },
+  {
+    "name": "film-right",
+    "file": "scans/film-right.jp2",
+    "width": 5988,
+    "height": 10129,
+    "turn_ccw": 0,
+    "exif_orientation": null,
+    "title": "Sherwin's mathematical tables",
+    "year": 1742,
+    "rights": "Published before 1931",
+    "item": "https://archive.org/details/bim_eighteenth-century_sherwins-mathematical-t_1742",
+    "download": "https://archive.org/download/bim_eighteenth-century_sherwins-mathematical-t_1742/bim_eighteenth-century_sherwins-mathematical-t_1742_jp2.zip/bim_eighteenth-century_sherwins-mathematical-t_1742_jp2%2Fbim_eighteenth-century_sherwins-mathematical-t_1742_0041.jp2",
+    "sha256": "8845c836cee310debbc2eb67d3e94e86640e8304c819223530970a58c7454bfd",
+    "tags": [
+      "microfilm",
+      "black-surround",
+      "two-columns",
+      "slight-curl"
+    ]
+  },
+  {
+    "name": "film-table",
+    "file": "scans/film-table.jp2",
+    "width": 6052,
+    "height": 10304,
+    "turn_ccw": 0,
+    "exif_orientation": null,
+    "title": "Sherwin's mathematical tables",
+    "year": 1742,
+    "rights": "Published before 1931",
+    "item": "https://archive.org/details/bim_eighteenth-century_sherwins-mathematical-t_1742",
+    "download": "https://archive.org/download/bim_eighteenth-century_sherwins-mathematical-t_1742/bim_eighteenth-century_sherwins-mathematical-t_1742_jp2.zip/bim_eighteenth-century_sherwins-mathematical-t_1742_jp2%2Fbim_eighteenth-century_sherwins-mathematical-t_1742_0200.jp2",
+    "sha256": "74fc30a88f1f6f047e930da484bde92e487dc088409634b92e2612d57fae2ce3",
+    "tags": [
+      "microfilm",
+      "black-surround",
+      "table"
+    ]
+  },
+  {
+    "name": "colour-spread",
+    "file": "scans/colour-spread.jp2",
+    "width": 6808,
+    "height": 5288,
+    "turn_ccw": 0,
+    "exif_orientation": null,
+    "title": "Yachigusa, volume 15",
+    "year": 1901,
+    "rights": "Public domain, Smithsonian Libraries",
+    "item": "https://archive.org/details/yachigusav15ueno",
+    "download": "https://archive.org/download/yachigusav15ueno/yachigusav15ueno_jp2.zip/yachigusav15ueno_jp2%2Fyachigusav15ueno_0010.jp2",
+    "sha256": "7d298d0bf5b2d4ab1ea2cda812172ec87aa10943b969fb30d815f1b89654f27d",
+    "tags": [
+      "spread",
+      "colour",
+      "patterns"
+    ]
+  },
+  {
+    "name": "curled-left",
+    "file": "scans/curled-left.jpg",
+    "width": 3264,
+    "height": 2448,
+    "turn_ccw": 270,
+    "exif_orientation": 6,
+    "title": "Boston Cooking-School Cook Book",
+    "year": null,
+    "rights": "Photo copyright 2016 Matt Zucker, MIT licence",
+    "item": "https://github.com/mzucker/page_dewarp",
+    "download": "https://raw.githubusercontent.com/mzucker/page_dewarp/HEAD/example_input/boston_cooking_a.jpg",
+    "sha256": "b7e3aac880412b7967c49b0b3271fb58a333a614fab0abf58e2bd137de3482f3",
+    "tags": [
+      "hand-held-photo",
+      "strong-curl",
+      "tan-paper"
+    ]
+  },
+  {
+    "name": "curled-right",
+    "file": "scans/curled-right.jpg",
+    "width": 3264,
+    "height": 2448,
+    "turn_ccw": 270,
+    "exif_orientation": 6,
+    "title": "Boston Cooking-School Cook Book",
+    "year": null,
+    "rights": "Photo copyright 2016 Matt Zucker, MIT licence",
+    "item": "https://github.com/mzucker/page_dewarp",
+    "download": "https://raw.githubusercontent.com/mzucker/page_dewarp/HEAD/example_input/boston_cooking_b.jpg",
+    "sha256": "5a518c607a701c26b5e60c366df06e64c1b8124d4452d1a3d06c427c975fce38",
+    "tags": [
+      "hand-held-photo",
+      "strong-curl",
+      "tan-paper"
+    ]
+  }
+]
