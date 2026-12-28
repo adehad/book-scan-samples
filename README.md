@@ -1,6 +1,6 @@
 # Book scan samples
 
-33 real scans for testing scan clean-up software such as [ScanTailor](https://github.com/adehad/py-scantailor): page splitting, deskewing, content detection, dewarping and output.
+43 real scans for testing scan clean-up software such as [ScanTailor](https://github.com/adehad/py-scantailor): page splitting, deskewing, content detection, dewarping and output.
 
 ![Every scan, turned upright](overview.jpg)
 
@@ -43,10 +43,24 @@ There are no expected results yet for skew angles or content boxes. For geometry
 - **Camera originals.** Most are from the Internet Archive. They still show the scanner bed and part of the facing page, and they lie on their side. The pages are pressed under glass, so they are nearly flat.
 - **Spreads.** Two flatbed scans, one phone photo and one pair of colour prints. `map-across-fold` looks like a spread but is a single picture.
 - **Curl.** `curled-left`, `photo-page` and `photo-manuscript-spread` are hand-held photos of curved pages.
+- **Vertical and right-to-left text.** See the next section.
 - **One book.** `plain-*` and `run-*` are five pages of the same book.
+
+## Writing directions
+
+| Direction | Scans |
+| --- | --- |
+| Vertical, columns from right to left | `vertical-japanese`, `chinese-column-rules`, `chinese-tiny-tiers`, `manchu-chinese` |
+| Vertical, columns from left to right | `mongolian` |
+| Horizontal, right to left | `arabic-script-columns`, `arabic-script-margin-notes`, `arabic-unframed`, `urdu-nastaliq`, `hebrew-talmud` |
+| Vertical and horizontal on one page | `japanese-in-english`, `chinese-sideways-latin` |
+| Right to left and left to right on one page | `bitonal`, `hebrew-english-columns` |
+
+The tags `vertical-text`, `right-to-left` and `mixed-direction` select them in `samples.json`. `right-to-left` also covers vertical text whose columns run that way.
 
 ## Not covered
 
+- a spread from a book that reads right to left
 - a table or plate printed sideways in an upright book
 - a flatbed spread with a tilted spine
 - a run of eight or more pages in order
@@ -59,7 +73,7 @@ Add a scan only if it shows something the others do not. Any Internet Archive bo
 https://archive.org/download/ID/ID_orig_jp2.tar/ID_orig_jp2%2FID_orig_0030.jp2
 ```
 
-Search for more with `format:"Single Page Original JP2 Tar"`. Add the file to `scans/` unchanged and describe it in `samples.json`. The book must be out of copyright, or its licence must allow sharing. Say which in `rights`.
+Search for more with `format:"Single Page Original JP2 Tar"`. Add the file to `scans/` unchanged and describe it in `samples.json`. The book must be out of copyright, or its licence must allow sharing. Say which in `rights`. Read the date on the title page or colophon, because catalogue dates can be wrong by decades.
 
 ## Rights
 
