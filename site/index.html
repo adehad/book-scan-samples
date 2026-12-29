@@ -285,6 +285,7 @@
     return made;
   };
   const label = (key) => key[0].toUpperCase() + key.slice(1).replaceAll("-", " ");
+  const hash = () => `#${new URLSearchParams(state)}`;
   const current = () => data.scans.find((scan) => scan.key === state.scan) ?? data.scans[0];
 
   function fillPickers() {
@@ -384,8 +385,11 @@
     const picture = pictures.get(id);
     if (!picture.base || picture.asked) return;
     picture.asked = true;
-    const answer = await fetch(`${picture.base}data.json`);
-    if (!answer.ok) return;
+    const answer = await fetch(`${picture.base}data.json`).catch(() => null);
+    if (!answer?.ok) {
+      picture.asked = false;
+      return;
+    }
     picture.scans = new Map((await answer.json()).scans.map((scan) => [scan.key, scan]));
     change();
   }
@@ -411,7 +415,8 @@
       first.textContent = name;
       second.replaceChildren(version ?? "Before", ...(lost ? [icon("ban"), element("s", { textContent: lost.label })] : []));
     }
-    history.replaceState(null, "", `#${new URLSearchParams(state)}`);
+    // Read the Docs loads its version data again after each history.replaceState, but not after this.
+    if (location.hash !== hash()) location.replace(hash());
   }
 
   function step(by) {
@@ -479,7 +484,7 @@
     if (event.key === "ArrowRight") step(1);
   });
   phone.addEventListener("change", placeList);
-  addEventListener("hashchange", () => change(Object.fromEntries(new URLSearchParams(location.hash.slice(1)))));
+  addEventListener("hashchange", () => location.hash !== hash() && change(Object.fromEntries(new URLSearchParams(location.hash.slice(1)))));
 
   // Safari has no closedby, so a tap outside is checked by hand.
   if (!("closedBy" in HTMLDialogElement.prototype)) {
@@ -511,7 +516,7 @@
   change();
   // The event may have fired while data.json was loading.
   if (window.ReadTheDocsEventData) addOtherReleases(window.ReadTheDocsEventData.data());
-  else document.addEventListener("readthedocs-addons-data-ready", (event) => addOtherReleases(event.detail.data()));
+  else document.addEventListener("readthedocs-addons-data-ready", (event) => addOtherReleases(event.detail.data()), { once: true });
 </script>
 </body>
 </html>
