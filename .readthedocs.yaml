@@ -20,4 +20,4 @@ build:
       - python -m pip install uv
     build:
       html:
-        - uv run site/build.py $READTHEDOCS_OUTPUT/html
+        - python -m uv run site/build.py $READTHEDOCS_OUTPUT/html
