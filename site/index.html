@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <meta name="readthedocs-addons-api-version" content="1">
@@ -82,6 +83,8 @@
     .bar select, .views button { min-height: 44px }
   }
 </style>
+</head>
+<body>
 
 <nav aria-label="Scans">
   <header>
@@ -131,6 +134,7 @@
 </dialog>
 
 <script type="module">
+  const askedHash = location.hash.slice(1);
   const $ = (id) => document.getElementById(id);
   const data = await (await fetch("data.json")).json();
   const state = { scan: data.scans[0].key, a: "source", b: "scantailor", view: "slider", ...Object.fromEntries(new URLSearchParams(location.hash.slice(1))) };
@@ -240,8 +244,7 @@
   for (const button of document.querySelectorAll("[data-view]")) button.addEventListener("click", () => change({ view: button.dataset.view }));
 
   // Read the Docs serves every version from one host, so other releases' pictures load straight from their own pages.
-  function addOtherReleases(event) {
-    const { versions } = event.detail.data();
+  function addOtherReleases({ versions }) {
     for (const version of versions.active.filter((one) => /^v\d/.test(one.slug) && one.slug !== versions.current.slug)) {
       const page = version.urls.documentation;
       pictures.set(version.slug, {
@@ -256,12 +259,14 @@
     if (pictures.has(asked.get("a")) || pictures.has(asked.get("b"))) change({ a: asked.get("a") ?? state.a, b: asked.get("b") ?? state.b });
     fillPickers();
   }
-  const askedHash = location.hash.slice(1);
-  document.addEventListener("readthedocs-addons-data-ready", addOtherReleases);
 
   $("scan").replaceChildren(...data.scans.map((scan) => new Option(scan.key)));
   fillPickers();
   listScans();
   change();
+  // The event may have fired while data.json was loading.
+  if (window.ReadTheDocsEventData) addOtherReleases(window.ReadTheDocsEventData.data());
+  else document.addEventListener("readthedocs-addons-data-ready", (event) => addOtherReleases(event.detail.data()));
 </script>
+</body>
 </html>
