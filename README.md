@@ -13,6 +13,7 @@
 | `prepare.py` | Converts the scans to upright TIFF files |
 | `overview.jpg` | All the scans, in the order of `samples.json` |
 | `bent-pages/` | A tool that bends flat pages into open-book scans |
+| `site/` | Builds the [results site](https://book-scan-samples.readthedocs.io), described below |
 
 `bent-pages` also writes the exact place of every point of the page, so you can measure how well software flattens it. See [its README](bent-pages/README.md).
 
@@ -37,6 +38,34 @@ uv run prepare.py out music cover
 | `sha256`, `download`, `item`, `rights` | Checksum, source and rights of the file |
 
 There are no expected results yet for skew angles or content boxes. For geometry with an exact answer, use `bent-pages`.
+
+## See the results
+
+[book-scan-samples.readthedocs.io](https://book-scan-samples.readthedocs.io) puts each scan next to the page that ScanTailor makes from it, with a slider, a fade or an overlay. You can compare two ScanTailor releases there, or compare ScanTailor with other programs.
+
+The site has one version per ScanTailor release, and each version is a tag in this repository with the same name. To add a release once it has a Linux download, push its tag here:
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+Read the Docs downloads that release, runs it over the scans and publishes the pages. `latest` runs the newest full release. To build the pages on a Linux x64 machine:
+
+```bash
+uv run site/build.py out --release v1.0.0
+```
+
+Every program runs with automatic oblique and dewarping on. The newspaper is left out, because its sheet size would apply to every page.
+
+Some pages are too slow to make during the build, so it downloads them from the [reference results](https://github.com/adehad/book-scan-samples/releases/tag/reference-results-1):
+
+| File | Contents |
+| --- | --- |
+| `reference-results.zip` | One folder per other program, with the settings in `programs.json` |
+| `scantailor-*.zip` | ScanTailor pre-releases that need more time or memory than a Read the Docs build has |
+
+`SHA256` in `site/build.py` lists these files.
 
 ## What the scans are like
 

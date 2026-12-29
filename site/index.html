@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="readthedocs-addons-api-version" content="1">
+<title>Scan results</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    color-scheme: light dark;
+    --line: light-dark(#d5d8dd, #3a3f47);
+    --muted: light-dark(#59616b, #a5adb8);
+    --chosen: light-dark(#e3ecfb, #263a5c);
+    --accent: light-dark(#1d5fd0, #7eadff);
+    font: 14px/1.45 system-ui, sans-serif;
+  }
+  * { box-sizing: border-box }
+  body { margin: 0; display: grid; grid-template-columns: 280px minmax(0, 1fr); height: 100dvh }
+  a { color: var(--accent) }
+  select, input, button { font: inherit; color: inherit }
+  select, input[type=search], .views button { min-height: 32px; border: 1px solid var(--line); border-radius: 6px; background: Canvas; padding: 4px 8px }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px }
+
+  nav { display: flex; flex-direction: column; border-right: 1px solid var(--line); min-height: 0 }
+  nav header { padding: 12px; border-bottom: 1px solid var(--line) }
+  nav header { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px }
+  nav h1 { font-size: 16px; margin: 0 }
+  nav input { grid-column: 1 / -1; width: 100% }
+  #scans { overflow: auto; padding: 6px; margin: 0; list-style: none }
+  #scans button { display: flex; gap: 10px; align-items: center; width: 100%; padding: 4px; border: 0; border-radius: 6px; background: none; text-align: left; cursor: pointer }
+  #scans button:hover { background: light-dark(#f1f3f6, #23272e) }
+  #scans button[aria-current=true] { background: var(--chosen); font-weight: 600 }
+  #scans img { width: 36px; height: 48px; object-fit: cover; object-position: top; border-radius: 3px; flex: none }
+
+  main { overflow: auto; padding: 0 20px 80px }
+  .bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px 0; background: Canvas }
+  .bar label { display: flex; gap: 6px; align-items: center; color: var(--muted) }
+  .bar select { max-width: 230px; color: CanvasText }
+  .views { display: flex }
+  .views button { cursor: pointer; border-radius: 0; margin-left: -1px }
+  .views button:first-child { border-radius: 6px 0 0 6px }
+  .views button:last-child { border-radius: 0 6px 6px 0 }
+  .views button[aria-pressed=true] { background: var(--chosen); font-weight: 600 }
+  #amount { width: 140px }
+  #scan-select, .phone { display: none }
+
+  h2 { font-size: 16px; margin: 4px 0 0 }
+  p { margin: 2px 0 10px; color: var(--muted); max-width: 75ch }
+
+  #stage { position: relative; max-width: 900px; border: 1px solid var(--line); background: #888; touch-action: pan-y; user-select: none }
+  #stage.large { max-width: 1400px }
+  #stage figure { margin: 0; position: relative }
+  #stage img { display: block; width: 100%; height: auto }
+  #stage figcaption { position: absolute; top: 8px; padding: 2px 8px; border-radius: 4px; background: rgb(0 0 0 / .72); color: #fff; font-size: 12px }
+  #left figcaption { left: 8px }
+  #right figcaption { right: 8px }
+  #stage:not(.side) #right { position: absolute; inset: 0 }
+  #stage.slider { cursor: ew-resize }
+  #edge { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: #e0312e; pointer-events: none }
+  #stage.side { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: none; border: 0; background: none }
+  #stage .missing { display: none; aspect-ratio: 3 / 4; place-items: center; background: light-dark(#eceef1, #23272e); color: CanvasText }
+  #stage .gone .missing { display: grid }
+  #stage .gone img { display: none }
+  dialog { width: min(720px, calc(100vw - 32px)); border: 1px solid var(--line); border-radius: 10px; padding: 20px 24px }
+  dialog::backdrop { background: rgb(0 0 0 / .45) }
+  dialog h2 { margin: 0 0 8px }
+  dialog h3 { font-size: 14px; margin: 16px 0 0 }
+  dialog p { color: CanvasText }
+  dialog form { float: right }
+  .plain { min-height: 32px; border: 1px solid var(--line); border-radius: 6px; background: Canvas; padding: 4px 12px; cursor: pointer }
+  dl { display: grid; grid-template-columns: max-content minmax(0, 60ch); gap: 4px 16px; margin: 16px 0 }
+  dt { color: var(--muted) }
+  dd { margin: 0 }
+
+  @media (max-width: 800px) {
+    body { display: block; height: auto }
+    nav { display: none }
+    #scan-select { display: flex }
+    .phone { display: block; min-height: 44px }
+    main { overflow: visible; padding: 0 12px 80px }
+    .bar select { max-width: 60vw }
+    .bar select, .views button { min-height: 44px }
+  }
+</style>
+
+<nav aria-label="Scans">
+  <header>
+    <h1>Scan results</h1>
+    <button class="plain open-about">About</button>
+    <input id="filter" type="search" placeholder="Filter by name or tag" aria-label="Filter scans by name or tag">
+  </header>
+  <ul id="scans"></ul>
+</nav>
+
+<main>
+  <div class="bar">
+    <label id="scan-select">Scan <select id="scan"></select></label>
+    <label>Left <select id="a"></select></label>
+    <label>Right <select id="b"></select></label>
+    <div class="views" role="group" aria-label="View">
+      <button data-view="slider">Slider</button>
+      <button data-view="fade">Fade</button>
+      <button data-view="overlay">Overlay</button>
+      <button data-view="side">Side by side</button>
+    </div>
+    <input id="amount" type="range" value="50" aria-label="Share of the right picture">
+    <label><input id="large" type="checkbox"> Large</label>
+    <button class="plain open-about phone">About</button>
+  </div>
+  <h2 id="name"></h2>
+  <p id="exercises"></p>
+  <div id="stage">
+    <figure id="left"><img alt=""><div class="missing">No page from this program</div><figcaption></figcaption></figure>
+    <figure id="right"><img alt=""><div class="missing">No page from this program</div><figcaption></figcaption></figure>
+    <div id="edge"></div>
+  </div>
+  <dl id="facts"></dl>
+</main>
+
+<dialog id="about" aria-labelledby="about-title" closedby="any">
+  <form method="dialog"><button class="plain">Close</button></form>
+  <h2 id="about-title">How these results are made</h2>
+  <p>Every program gets the same scans and the same settings, and nobody corrects a page by hand. A bad split, a missed line or a wrong angle is what the program did on its own.</p>
+  <p>Dewarping is on for every page, because a program should know when to leave a flat page alone. Some bend flat pages, and that shows here too.</p>
+  <h3>Scans</h3>
+  <p>Each scan is turned upright and saved as a TIFF at 300 to 600 dpi. Large scans are shrunk by a whole factor.</p>
+  <div id="methods"></div>
+  <h3>Pictures</h3>
+  <p>Each finished page is scaled by its dpi and moved to where it fits the scan best. It is never turned or stretched, so a wrong angle shows as a slant and a flattened curve no longer covers the curve in the scan. A nearly blank page is centred.</p>
+  <p>The pictures here are 1200 pixels wide. Small specks and rough letter edges are easier to judge in the full pages, which you can make by running the program on the <a href="https://github.com/adehad/book-scan-samples">scans</a>.</p>
+</dialog>
+
+<script type="module">
+  const $ = (id) => document.getElementById(id);
+  const data = await (await fetch("data.json")).json();
+  const state = { scan: data.scans[0].key, a: "source", b: "scantailor", view: "slider", ...Object.fromEntries(new URLSearchParams(location.hash.slice(1))) };
+  const pictures = new Map([["source", { name: "Source scan", folder: "img/source" }]]);
+  for (const program of data.programs) pictures.set(program.id, { ...program, folder: `img/${program.id}` });
+
+  const element = (tag, properties = {}, ...children) => {
+    const made = Object.assign(document.createElement(tag), properties);
+    made.append(...children);
+    return made;
+  };
+  const link = (text, href) => element("a", { textContent: text, href });
+
+  function fillPickers() {
+    for (const side of ["a", "b"]) {
+      $(side).replaceChildren(...[...pictures].map(([id, picture]) => new Option(picture.name, id)));
+      if (!pictures.has(state[side])) state[side] = side === "a" ? "source" : "scantailor";
+      $(side).value = state[side];
+    }
+  }
+
+  function listScans() {
+    const wanted = $("filter").value.trim().toLowerCase();
+    const shown = data.scans.filter((scan) => `${scan.key} ${scan.tags.join(" ")}`.includes(wanted));
+    $("scans").replaceChildren(...shown.map((scan) => {
+      const button = element("button", { onclick: () => change({ scan: scan.key }) },
+        element("img", { src: `img/thumbnail/${scan.key}.webp`, alt: "", loading: "lazy" }), scan.key);
+      button.dataset.key = scan.key;
+      return element("li", {}, button);
+    }));
+    markScan();
+  }
+
+  function markScan() {
+    for (const button of $("scans").querySelectorAll("button")) button.setAttribute("aria-current", button.dataset.key === state.scan);
+    $("scan").value = state.scan;
+  }
+
+  function showPicture(figure, id, height) {
+    const picture = pictures.get(id);
+    const image = figure.querySelector("img");
+    image.width = data.width;
+    image.height = height;
+    image.alt = `${state.scan}, ${picture.name}`;
+    image.onerror = () => figure.classList.add("gone");
+    figure.classList.remove("gone");
+    image.src = `${picture.folder}/${state.scan}.webp`;
+    figure.querySelector("figcaption").textContent = picture.name;
+  }
+
+  function applyView() {
+    const share = Number($("amount").value);
+    const right = $("right");
+    $("stage").className = `${state.view}${$("large").checked ? " large" : ""}`;
+    right.style.clipPath = state.view === "slider" ? `inset(0 0 0 ${100 - share}%)` : "";
+    right.style.opacity = state.view === "fade" || state.view === "overlay" ? share / 100 : 1;
+    right.style.mixBlendMode = state.view === "overlay" ? "multiply" : "";
+    $("edge").style.left = `${100 - share}%`;
+    $("edge").hidden = state.view !== "slider";
+    $("amount").style.visibility = state.view === "side" ? "hidden" : "";
+    for (const button of document.querySelectorAll("[data-view]")) button.setAttribute("aria-pressed", button.dataset.view === state.view);
+  }
+
+  function describe(scan) {
+    $("name").textContent = scan.key;
+    $("exercises").textContent = scan.exercises;
+    const rows = [["Book", element("span", {}, link(scan.title, scan.item), scan.year ? `, ${scan.year}` : "")], ["Rights", scan.rights]];
+    for (const id of new Set([state.a, state.b])) {
+      const picture = pictures.get(id);
+      if (picture.url) rows.push([element("span", {}, link(picture.name, picture.url)), picture.settings]);
+    }
+    $("facts").replaceChildren(...rows.flatMap(([term, text]) => [element("dt", {}, term), element("dd", {}, text)]));
+  }
+
+  function change(values = {}) {
+    Object.assign(state, values);
+    const scan = data.scans.find((one) => one.key === state.scan) ?? data.scans[0];
+    state.scan = scan.key;
+    showPicture($("left"), state.a, scan.height);
+    showPicture($("right"), state.b, scan.height);
+    describe(scan);
+    markScan();
+    applyView();
+    history.replaceState(null, "", `#${new URLSearchParams(state)}`);
+  }
+
+  function drag(event) {
+    if (state.view !== "slider" || !(event.buttons & 1)) return;
+    const box = $("stage").getBoundingClientRect();
+    $("amount").value = 100 - (100 * (event.clientX - box.left)) / box.width;
+    applyView();
+  }
+
+  $("methods").replaceChildren(...data.programs.flatMap((program) => [
+    element("h3", {}, link(program.name, program.url)),
+    element("p", {}, `${program.method} ${program.settings}`),
+  ]));
+  for (const button of document.querySelectorAll(".open-about")) button.addEventListener("click", () => $("about").showModal());
+  $("stage").addEventListener("pointerdown", (event) => { $("stage").setPointerCapture(event.pointerId); drag(event); });
+  $("stage").addEventListener("pointermove", drag);
+  $("stage").addEventListener("dragstart", (event) => event.preventDefault());
+  $("amount").addEventListener("input", applyView);
+  $("large").addEventListener("change", applyView);
+  $("filter").addEventListener("input", listScans);
+  $("scan").addEventListener("change", () => change({ scan: $("scan").value }));
+  for (const side of ["a", "b"]) $(side).addEventListener("change", () => change({ [side]: $(side).value }));
+  for (const button of document.querySelectorAll("[data-view]")) button.addEventListener("click", () => change({ view: button.dataset.view }));
+
+  // Read the Docs serves every version from one host, so other releases' pictures load straight from their own pages.
+  function addOtherReleases(event) {
+    const { versions } = event.detail.data();
+    for (const version of versions.active.filter((one) => /^v\d/.test(one.slug) && one.slug !== versions.current.slug)) {
+      const page = version.urls.documentation;
+      pictures.set(version.slug, {
+        name: `adehad/py-scantailor ${version.slug}`,
+        folder: new URL("img/scantailor", page).pathname,
+        url: page,
+        settings: data.programs[0].settings,
+      });
+    }
+    const asked = new URLSearchParams(askedHash);
+    fillPickers();
+    if (pictures.has(asked.get("a")) || pictures.has(asked.get("b"))) change({ a: asked.get("a") ?? state.a, b: asked.get("b") ?? state.b });
+    fillPickers();
+  }
+  const askedHash = location.hash.slice(1);
+  document.addEventListener("readthedocs-addons-data-ready", addOtherReleases);
+
+  $("scan").replaceChildren(...data.scans.map((scan) => new Option(scan.key)));
+  fillPickers();
+  listScans();
+  change();
+</script>
+</html>
