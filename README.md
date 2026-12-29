@@ -50,7 +50,7 @@ git tag v1.0.0
 git push origin v1.0.0
 ```
 
-Read the Docs downloads that release, runs it over the scans and publishes the pages. `latest` runs the newest full release. To build the pages on a Linux x64 machine:
+Push one tag at a time. GitHub tells Read the Docs nothing about a push of more than three tags. Read the Docs downloads that release, runs it over the scans and publishes the pages. `latest` runs the newest full release. To build the pages on a Linux x64 machine:
 
 ```bash
 uv run site/build.py out --release v1.0.0
