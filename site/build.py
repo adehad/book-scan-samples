@@ -55,6 +55,9 @@ SHRINK = 4
 NEARBY = 24
 # A nearly blank page matches anywhere, with a score below this.
 LOWEST_FIT = 0.15
+# A page is ruined when more than SOLID of its black lies in blocks at least BLOCK inches across.
+SOLID = 0.9
+BLOCK = 1.0
 Image.MAX_IMAGE_PIXELS = None
 
 
@@ -111,17 +114,18 @@ def place(finished: Path, source_ink: np.ndarray, scale: float) -> tuple[float, 
     """Shrink a finished page to the frame's scale and move it to where it fits the source best.
 
     It is only moved, never turned or stretched, so a different skew angle stays visible.
-    A nearly blank page has nothing to fit, so it is centred.
+    A nearly blank page and a page of solid black have nothing to fit, so they are centred.
     """
     with Image.open(finished) as opened:
         dpi = float(opened.info["dpi"][0])
         page = np.asarray(opened.convert("L"))
     page = cv2.resize(page, None, fx=scale / dpi, fy=scale / dpi, interpolation=cv2.INTER_AREA)
+    solid = is_solid(page, round(BLOCK * scale / SHRINK))
     height, width = source_ink.shape
     page = cv2.copyMakeBorder(page, height, height, width, width, cv2.BORDER_CONSTANT, value=255)
     page_ink = ink(page)
     score, x, y = best_fit(blocks(page_ink), blocks(source_ink))
-    if score < LOWEST_FIT:
+    if solid or score < LOWEST_FIT:
         x, y = (page.shape[1] - width) // 2, (page.shape[0] - height) // 2
     else:
         left, top = max(0, x * SHRINK - NEARBY), max(0, y * SHRINK - NEARBY)
@@ -129,6 +133,13 @@ def place(finished: Path, source_ink: np.ndarray, scale: float) -> tuple[float, 
         _, x, y = best_fit(near, source_ink)
         x, y = x + left, y + top
     return score, page[y : y + height, x : x + width]
+
+
+def is_solid(page: np.ndarray, block: int) -> bool:
+    small = cv2.resize(page, None, fx=1 / SHRINK, fy=1 / SHRINK, interpolation=cv2.INTER_AREA)
+    black = np.uint8(small < 128)
+    in_blocks = cv2.morphologyEx(black, cv2.MORPH_OPEN, np.ones((block, block), np.uint8))
+    return in_blocks.sum() > SOLID * black.sum()
 
 
 def blocks(sharp: np.ndarray) -> np.ndarray:
