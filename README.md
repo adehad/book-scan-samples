@@ -10,6 +10,7 @@
 | --- | --- |
 | `scans/` | The source files, byte for byte as downloaded |
 | `samples.json` | One entry per scan, described below |
+| `settings.json` | The settings that suit each scan, described below |
 | `prepare.py` | Converts the scans to upright TIFF files |
 | `overview.jpg` | All the scans, in the order of `samples.json` |
 | `bent-pages/` | A tool that bends flat pages into open-book scans |
@@ -39,9 +40,22 @@ uv run prepare.py out music cover
 
 There are no expected results yet for skew angles or content boxes. For geometry with an exact answer, use `bent-pages`.
 
+## Settings for each scan
+
+`settings.json` says how a person would set up ScanTailor for each scan, with a short reason in `why`. A name such as `flatbed-spread-left` gives one half of a spread its own settings. A setting that is left out keeps its default.
+
+| Field | Values | Default |
+| --- | --- | --- |
+| `mode` | `black-and-white`, `colour`, `mixed` for pictures among text, `inks` for black and white that keeps each ink's colour | `black-and-white` |
+| `threshold` | Method that decides what is black, such as `otsu`, `sauvola`, `wolf` or `bradley` | `otsu` |
+| `pictures` | Shape of the pictures in `mixed`: `free` or `rectangular` | `free` |
+| `even_light` | `true` evens out the light on a colour page and makes its margins white | `false` |
+| `dewarp` | `true` flattens a curved page | `false` |
+| `split` | `one-page` keeps a scan that looks like a spread whole | automatic |
+
 ## See the results
 
-[book-scan-samples.readthedocs.io](https://book-scan-samples.readthedocs.io) puts each scan next to the page that ScanTailor makes from it, with a slider, a fade or an overlay. You can compare two ScanTailor releases there, or compare ScanTailor with other programs.
+[book-scan-samples.readthedocs.io](https://book-scan-samples.readthedocs.io) puts each scan next to the page that ScanTailor makes from it, with a slider, a fade or an overlay. You can compare two ScanTailor releases there, or compare ScanTailor with other programs. It opens on the pages made with `settings.json`. **Automatic** shows the same scans with one set of defaults for all of them.
 
 The site has one version per ScanTailor release, and each version is a tag in this repository with the same name. To add a release once it has a Linux download, push its tag here:
 
@@ -56,16 +70,17 @@ Push one tag at a time. GitHub tells Read the Docs nothing about a push of more 
 uv run site/build.py out --release v1.0.0
 ```
 
-Every program runs with automatic oblique and dewarping on. The newspaper is left out, because its sheet size would apply to every page.
+Automatic oblique is on for every page. The automatic run also turns on dewarping. The newspaper is left out, because its sheet size would apply to every page.
 
-Some pages are too slow to make during the build, so it downloads them from the [reference results](https://github.com/adehad/book-scan-samples/releases/tag/reference-results-1):
+Some pages are too slow to make during the build, so it downloads them from the [reference results](https://github.com/adehad/book-scan-samples/releases/tag/reference-results-2):
 
 | File | Contents |
 | --- | --- |
-| `reference-results.zip` | One folder per other program, with the settings in `programs.json` |
-| `scantailor-*.zip` | ScanTailor pre-releases that need more time or memory than a Read the Docs build has |
+| `reference-pictures.zip` | Pictures of the tuned and automatic pages of each other program, placed over the scans. `gaps.json` lists the settings that had no effect on a page |
+| `reference-results-2.zip` | The full-size pages that those pictures come from. The build doesn't need them |
+| `scantailor-*.zip` | Tuned and automatic pages of ScanTailor pre-releases that need more time or memory than a Read the Docs build has |
 
-`SHA256` in `site/build.py` lists these files.
+`SHA256` in `site/build.py` lists the files that the build downloads.
 
 ## What the scans are like
 

@@ -1,5 +1,5 @@
 # /// script
-# requires-python = ">=3.11"
+# requires-python = ">=3.12"
 # dependencies = ["numpy", "opencv-python-headless", "pillow"]
 # ///
 """Run a ScanTailor release over the scans and write a site that compares the results.
@@ -33,19 +33,20 @@ from PIL import Image
 SITE = Path(__file__).resolve().parent
 ROOT = SITE.parent
 RELEASES = "https://github.com/adehad/py-scantailor/releases"
-STORED = "https://github.com/adehad/book-scan-samples/releases/download/reference-results-1"
-# Finished pages that the build downloads instead of making. The pre-releases here need more time or
-# memory than Read the Docs gives a build.
+STORED = "https://github.com/adehad/book-scan-samples/releases/download/reference-results-2"
+# What the build downloads instead of making: the other programs' pictures, and the finished pages of
+# pre-releases that need more time or memory than Read the Docs gives a build.
 SHA256 = {
-    "reference-results.zip": "2a637d27d2c345c75dc4c365cc6e02a415f67f663cb2a63978723bc5ac28abf6",
-    "scantailor-v1.0.0-rc2.zip": "e75b76777185dc444ffc9a18aa9eef05c293104ce0d9fd37aa9443a69e4305b6",
-    "scantailor-v1.0.0-rc3.zip": "44654dd9825020d2955c034d89a652509c74ab7c67e3084a0e08f66ac978c740",
-    "scantailor-v1.0.0-rc4.zip": "ad0d15897474646a24755fb89bc13ac780fe888a0546765a40651f32f61f4d93",
-    "scantailor-v1.0.0-rc5.zip": "81465d82a783857c33520584751740d5acd09bcc5463cbff648efd89f2a6b369",
-    "scantailor-v1.0.0-rc6.zip": "a429d244349d3280070605f0bf878489b0e2dfe616395b2540e3cc8bb2bec39a",
+    "reference-pictures.zip": "2742d96c8633ad959f4ded3fffe56223a37a0f635fbf35301d99a5b8aad1d81e",
+    "scantailor-v1.0.0-rc2.zip": "2c5e5f5791fbe6f79982704e9b5bd03355a6819323709e26b078aebc65b4c583",
+    "scantailor-v1.0.0-rc3.zip": "35077b4a3eca00be81c6cffedcf6a663e7422e1007180ab042070774fba46301",
+    "scantailor-v1.0.0-rc4.zip": "5bde078326323c0087194e1b130adb0e9c4391fd356a8f16b70f778eef8ba466",
+    "scantailor-v1.0.0-rc5.zip": "ed577d9b5b1ec041a45df72da85fe62a175a0196d1c4ab08790f3a561b1c381b",
+    "scantailor-v1.0.0-rc6.zip": "53a967f78b3ccf2766bdbeadfe51151f16113647e9d47693730888233369b919",
 }
 IMAGE_WIDTH = 1200
-THUMBNAIL_WIDTH = 96
+SMALL_WIDTH = 600
+THUMBNAIL_WIDTH = 168
 # One sheet of the newspaper is 24 inches tall, and every page of a project gets the same sheet size.
 LEFT_OUT = {"newspaper"}
 # Early pre-releases start one worker per CPU without checking memory, and Read the Docs allows 7 GB.
@@ -58,6 +59,18 @@ LOWEST_FIT = 0.15
 # A page is ruined when more than SOLID of its black lies in blocks at least BLOCK inches across.
 SOLID = 0.9
 BLOCK = 1.0
+COLOUR_DPI = 300
+AUTOMATIC = {"dewarp": True}
+RUNS = ("tuned", "auto")
+SUFFIXES = {None: "", "left": "_1L", "right": "_2R"}
+# Label and icon of each mode in settings.json.
+MODES = {
+    "black-and-white": ("Black and white", "contrast"),
+    "colour": ("Colour", "palette"),
+    "mixed": ("Mixed", "image"),
+    "inks": ("Flat inks", "droplets"),
+}
+type Settings = dict[str, dict]
 Image.MAX_IMAGE_PIXELS = None
 
 
@@ -85,25 +98,74 @@ def fetch_stored(name: str, folder: Path, local: Path | None) -> Path:
     return folder
 
 
-def run_scantailor(cli: Path, pages: Path, folder: Path) -> Path:
+def run_scantailor(cli: Path, pages: Path, folder: Path, settings: Settings | None) -> Path:
+    """Run every stage, with each page's own settings or with automatic ones for None."""
+    folder.mkdir(parents=True)
     project, output = folder / "project.json", folder / "output"
     subprocess.run([cli, "create", pages, project, "--output-dir", output], check=True, stdout=subprocess.DEVNULL)
-    match_settings(project)
+    apply_settings(project, settings)
     subprocess.run([cli, "run", "--workers", WORKERS, project], check=True, stdout=subprocess.DEVNULL)
     return output
 
 
-def match_settings(project: Path) -> None:
-    """Turn on automatic oblique and dewarping, as the other programs' pages have them."""
+def apply_settings(project: Path, settings: Settings | None) -> None:
     data = json.loads(project.read_text(encoding="utf-8"))
     data["stage_defaults"]["deskew_auto_oblique"] = True
-    # Dewarping belongs to a page. The split isn't known yet, so name the whole page and both halves.
+    if settings:
+        data["stage_params"]["page_split"] = [
+            {"page": {"image_id": image["id"], "sub_page": 0}, "params": {"layout_type": "single-uncut"}}
+            for image in data["images"]
+            if page_settings(settings, Path(image["id"]["file_path"]).stem, None).get("split") == "one-page"
+        ]
+    # The split isn't known yet, so name the whole page and both halves.
     data["stage_params"]["output"] = [
-        {"page": {"image_id": image["id"], "sub_page": part}, "params": {"dewarping": {"mode": "auto"}}}
+        {
+            "page": {"image_id": image["id"], "sub_page": number},
+            "params": output_params(
+                page_settings(settings, Path(image["id"]["file_path"]).stem, part) if settings else AUTOMATIC
+            ),
+        }
         for image in data["images"]
-        for part in (0, 1, 2)
+        for number, part in enumerate((None, "left", "right"))
     ]
     project.write_text(json.dumps(data), encoding="utf-8")
+
+
+def page_settings(settings: Settings, name: str, part: str | None) -> dict:
+    return settings.get(f"{name}-{part}") or settings.get(name) or {}
+
+
+def output_params(chosen: dict) -> dict:
+    mode = chosen.get("mode", "black-and-white")
+    params = {"dewarping": {"mode": "auto" if chosen.get("dewarp") else "off"}}
+    if mode in ("colour", "mixed"):
+        params["color_mode"] = {"colour": "colorOrGray", "mixed": "mixed"}[mode]
+        params["output_dpi"] = {"horizontal": COLOUR_DPI, "vertical": COLOUR_DPI}
+    if chosen.get("even_light"):
+        params["color_common"] = {"normalize_illumination": True, "filling_color": "white"}
+    if "pictures" in chosen:
+        params["picture_shape"] = {"shape": chosen["pictures"]}
+    params["binarization"] = {"method": chosen.get("threshold", "otsu"), "color_segmenter": {"enabled": mode == "inks"}}
+    return params
+
+
+def label_settings(chosen: dict, part: str | None) -> list[dict]:
+    """Name each setting for the page. The ids are the ones that a program's gaps use."""
+    mode = chosen.get("mode", "black-and-white")
+    labels = [(mode, *MODES[mode])]
+    if mode != "colour":
+        method = chosen.get("threshold", "otsu")
+        labels.append((method, f"{method.capitalize()} threshold", "contrast"))
+    if chosen.get("even_light"):
+        labels.append(("even_light", "Even out the light", "sun"))
+    if "pictures" in chosen:
+        labels.append((chosen["pictures"], f"{chosen['pictures'].capitalize()} pictures", "image"))
+    labels.append(("dewarp", "Dewarping", "spline") if chosen.get("dewarp") else ("flat", "No dewarping", "scan-line"))
+    if part:
+        labels.append(("split", "Split into two pages", "columns-2"))
+    elif "split" in chosen:
+        labels.append(("one-page", "Keep as one page", "scan"))
+    return [{"id": name, "label": label, "icon": icon} for name, label, icon in labels]
 
 
 def ink(image: np.ndarray) -> np.ndarray:
@@ -118,12 +180,16 @@ def place(finished: Path, source_ink: np.ndarray, scale: float) -> tuple[float, 
     """
     with Image.open(finished) as opened:
         dpi = float(opened.info["dpi"][0])
-        page = np.asarray(opened.convert("L"))
+        page = np.asarray(opened.convert("RGB" if opened.mode in ("RGB", "P") else "L"))
     page = cv2.resize(page, None, fx=scale / dpi, fy=scale / dpi, interpolation=cv2.INTER_AREA)
-    solid = is_solid(page, round(BLOCK * scale / SHRINK))
     height, width = source_ink.shape
-    page = cv2.copyMakeBorder(page, height, height, width, width, cv2.BORDER_CONSTANT, value=255)
-    page_ink = ink(page)
+    down, across = height // 2, width // 2
+    page = cv2.copyMakeBorder(page, down, down, across, across, cv2.BORDER_CONSTANT, value=(255, 255, 255))
+    gray = page
+    if page.ndim == 3:
+        gray, page = cv2.cvtColor(page, cv2.COLOR_RGB2GRAY), cv2.cvtColor(page, cv2.COLOR_RGB2BGR)
+    solid = is_solid(gray, round(BLOCK * scale / SHRINK))
+    page_ink = ink(gray)
     score, x, y = best_fit(blocks(page_ink), blocks(source_ink))
     if solid or score < LOWEST_FIT:
         x, y = (page.shape[1] - width) // 2, (page.shape[0] - height) // 2
@@ -150,15 +216,27 @@ def blocks(sharp: np.ndarray) -> np.ndarray:
 
 def best_fit(page: np.ndarray, source: np.ndarray) -> tuple[float, int, int]:
     fit = np.nan_to_num(cv2.matchTemplate(page, source, cv2.TM_CCOEFF_NORMED), posinf=0, neginf=0)
+    # The margins score by chance, so only look where most of the ink is in view.
+    height, width = source.shape
+    seen = cv2.boxFilter(np.float32(page), -1, (width, height), anchor=(0, 0), borderType=cv2.BORDER_CONSTANT)
+    seen = seen[: fit.shape[0], : fit.shape[1]]
+    fit[seen < seen.max() / 2] = 0
     _, score, _, (x, y) = cv2.minMaxLoc(fit)
     return score, x, y
 
 
-def finished_pages(output: Path, name: str) -> list[Path]:
+def finished_pages(output: Path, name: str, part: str | None = None) -> list[Path]:
+    """Find the pages made from a scan, or only the asked half if the program split it."""
+    half = output / f"{name}{SUFFIXES[part]}.tif"
+    if half.exists():
+        return [half]
     return [p for p in sorted(output.glob("*.tif")) if re.fullmatch(re.escape(name) + r"(_1L|_2R)?", p.stem)]
 
 
-def compare(frame: dict, sample: dict, pages: Path, outputs: dict[str, Path], out: Path) -> dict:
+def compare(
+    frame: dict, sample: dict, chosen: dict, pages: Path, ours: Path, others: list[str], gaps: dict, out: Path
+) -> dict:
+    """Write ScanTailor's pictures of one page, and list which of the other programs' pictures are in `out`."""
     key = "-".join(filter(None, [frame["name"], frame["part"]]))
     zoom = IMAGE_WIDTH / frame["width"]
     size = (IMAGE_WIDTH, round(frame["height"] * zoom))
@@ -167,25 +245,41 @@ def compare(frame: dict, sample: dict, pages: Path, outputs: dict[str, Path], ou
     if zoom < 1:
         source = cv2.GaussianBlur(source, (0, 0), 0.4 / zoom)
     source = cv2.warpAffine(source, zoom * np.array(frame["source_to_frame"]), size, borderValue=(70, 70, 70))
-    write(out / "source" / f"{key}.webp", source, 75)
-    thumbnail = cv2.resize(
-        source, None, fx=THUMBNAIL_WIDTH / IMAGE_WIDTH, fy=THUMBNAIL_WIDTH / IMAGE_WIDTH, interpolation=cv2.INTER_AREA
-    )
-    write(out / "thumbnail" / f"{key}.webp", thumbnail, 70)
+    write_both(out / "source", key, source)
+    write(out / "thumbnail" / f"{key}.webp", shrink(source, THUMBNAIL_WIDTH), 70)
     source_ink = ink(cv2.cvtColor(source, cv2.COLOR_BGR2GRAY))
-    fits = {}
-    for program, output in outputs.items():
-        placed = [place(p, source_ink, frame["dpi"] * zoom) for p in finished_pages(output, frame["name"])]
+    made = {run: [] for run in RUNS}
+    missing = {run: {program: dict(found) for program, found in gaps[run].get(key, {}).items()} for run in RUNS}
+    for run in RUNS:
+        output = ours / run
+        placed = [
+            place(p, source_ink, frame["dpi"] * zoom) for p in finished_pages(output, frame["name"], frame["part"])
+        ]
         if placed:
-            score, image = max(placed, key=lambda item: item[0])
-            write(out / program / f"{key}.webp", image, 75)
-            fits[program] = round(score, 2)
+            write_both(out / run / "scantailor", key, max(placed, key=lambda item: item[0])[1])
+            made[run].append("scantailor")
+            if frame["part"] and not (output / f"{frame['name']}{SUFFIXES[frame['part']]}.tif").exists():
+                missing[run].setdefault("scantailor", {})["split"] = "kept both pages together"
+        made[run] += [program for program in others if (out / run / program / f"{key}.webp").exists()]
     return {
         "key": key,
         "height": size[1],
-        "fits": fits,
+        "made": made,
+        "gaps": missing,
+        "settings": {"tuned": label_settings(chosen, frame["part"]), "auto": label_settings(AUTOMATIC, frame["part"])},
+        "why": chosen["why"],
         **{field: sample[field] for field in ("title", "year", "exercises", "tags", "item", "rights")},
     }
+
+
+def shrink(image: np.ndarray, width: int) -> np.ndarray:
+    scale = width / image.shape[1]
+    return cv2.resize(image, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA)
+
+
+def write_both(folder: Path, key: str, image: np.ndarray) -> None:
+    write(folder / f"{key}.webp", image, 75)
+    write(folder / "small" / f"{key}.webp", shrink(image, SMALL_WIDTH), 70)
 
 
 def write(path: Path, image: np.ndarray, quality: int) -> None:
@@ -202,35 +296,62 @@ def main() -> None:
     release = pick_release(args.release)
     samples = {s["name"]: s for s in json.loads((ROOT / "samples.json").read_text(encoding="utf-8"))}
     frames = json.loads((SITE / "frames.json").read_text(encoding="utf-8"))
+    settings = json.loads((ROOT / "settings.json").read_text(encoding="utf-8"))
     cv2.setNumThreads(1)
     with tempfile.TemporaryDirectory() as folder:
         work = Path(folder)
-        reference = fetch_stored("reference-results.zip", work / "reference", args.stored)
+        reference = fetch_stored("reference-pictures.zip", work / "reference", args.stored)
         programs = json.loads((reference / "programs.json").read_text(encoding="utf-8"))
+        gaps = json.loads((reference / "gaps.json").read_text(encoding="utf-8"))
         names = [name for name in samples if name not in LEFT_OUT]
         subprocess.run([sys.executable, ROOT / "prepare.py", work / "pages", "--max-dpi", "300", *names], check=True)
         stored = f"scantailor-{release}.zip"
         print(f"{'Fetching the pages of' if stored in SHA256 else 'Running'} ScanTailor {release}", flush=True)
         if stored in SHA256:
-            ours = fetch_stored(stored, work / "output", args.stored)
+            ours = fetch_stored(stored, work / "ours", args.stored)
             place_run = "on a desktop computer, because it needs more than this site's build server gives"
         else:
-            ours = run_scantailor(fetch_scantailor(release, work), work / "pages", work)
+            cli = fetch_scantailor(release, work)
+            ours = work / "ours"
+            ours.mkdir()
+            for run in RUNS:
+                run_scantailor(cli, work / "pages", work / "run" / run, settings if run == "tuned" else None).rename(
+                    ours / run
+                )
             place_run = "on the server that built this site"
-        outputs = {"scantailor": ours, **{program["id"]: reference / program["id"] for program in programs}}
+        shutil.copytree(reference / "img", args.out / "img", dirs_exist_ok=True)
+        others = [program["id"] for program in programs]
         print("Comparing", flush=True)
         with ThreadPoolExecutor(min(4, os.cpu_count() or 1)) as pool:
             scans = list(
-                pool.map(lambda f: compare(f, samples[f["name"]], work / "pages", outputs, args.out / "img"), frames)
+                pool.map(
+                    lambda f: compare(
+                        f,
+                        samples[f["name"]],
+                        page_settings(settings, f["name"], f["part"]),
+                        work / "pages",
+                        ours,
+                        others,
+                        gaps,
+                        args.out / "img",
+                    ),
+                    frames,
+                )
             )
     scantailor = {
         "id": "scantailor",
         "name": f"adehad/py-scantailor {release}",
+        "short": f"py-scantailor {release.removeprefix('v')}",
         "url": f"{RELEASES}/tag/{release}",
-        "settings": "600 dpi, black and white, automatic oblique and dewarping on, other settings at their defaults.",
         "method": f"The Linux build of {release} ran on the command line, {place_run}.",
     }
-    data = {"release": release, "width": IMAGE_WIDTH, "programs": [scantailor, *programs], "scans": scans}
+    data = {
+        "release": release,
+        "width": IMAGE_WIDTH,
+        "small": SMALL_WIDTH,
+        "programs": [scantailor, *programs],
+        "scans": scans,
+    }
     (args.out / "data.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     shutil.copy(SITE / "index.html", args.out / "index.html")
     print(f"Wrote {len(scans)} pages to {args.out}")

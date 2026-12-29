@@ -2,144 +2,275 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="readthedocs-addons-api-version" content="1">
-<title>Scan results</title>
+<title>Book scan results</title>
 <link rel="icon" href="data:,">
 <style>
   :root {
     color-scheme: light dark;
-    --line: light-dark(#d5d8dd, #3a3f47);
-    --muted: light-dark(#59616b, #a5adb8);
-    --chosen: light-dark(#e3ecfb, #263a5c);
-    --accent: light-dark(#1d5fd0, #7eadff);
+    --page: light-dark(#fbfaf8, #17181b);
+    --card: light-dark(#fff, #202227);
+    --line: light-dark(#dedbd5, #373a42);
+    --muted: light-dark(#5e5a53, #a9adb6);
+    --soft: light-dark(#efede8, #2a2d34);
+    --accent: light-dark(#1f5fbf, #8ab4ff);
+    --accent-soft: light-dark(#e2ebf9, #263a5c);
+    --warn: light-dark(#8a4b00, #f0b266);
+    --warn-soft: light-dark(#fdf0dc, #3d2f1a);
+    --target: 36px;
+    --bar: 0px;
     font: 14px/1.45 system-ui, sans-serif;
   }
+  @media (pointer: coarse), (max-width: 800px) { :root { --target: 44px } }
   * { box-sizing: border-box }
-  body { margin: 0; display: grid; grid-template-columns: 280px minmax(0, 1fr); height: 100dvh }
+  body { margin: 0; background: var(--page); display: grid; grid-template-columns: 264px minmax(0, 1fr); height: 100dvh; overflow-wrap: break-word }
   a { color: var(--accent) }
-  select, input, button { font: inherit; color: inherit }
-  select, input[type=search], .views button { min-height: 32px; border: 1px solid var(--line); border-radius: 6px; background: Canvas; padding: 4px 8px }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px }
+  h1, h2, h3 { font-size: 16px; font-weight: 600; margin: 0; text-wrap: balance }
+  h3 { font-size: 14px }
+  p { margin: 0; max-width: 68ch; text-wrap: pretty }
+  button, select, input { font: inherit; color: inherit }
+  button { cursor: pointer }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+  svg.i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+  .muted { color: var(--muted) }
+  .icon { display: inline-grid; place-items: center; min-width: var(--target); min-height: var(--target); border: 0; border-radius: 8px; background: none }
+  .icon:hover, .pick:hover { background: var(--soft) }
 
-  nav { display: flex; flex-direction: column; border-right: 1px solid var(--line); min-height: 0 }
-  nav header { padding: 12px; border-bottom: 1px solid var(--line) }
-  nav header { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px }
-  nav h1 { font-size: 16px; margin: 0 }
-  nav input { grid-column: 1 / -1; width: 100% }
-  #scans { overflow: auto; padding: 6px; margin: 0; list-style: none }
-  #scans button { display: flex; gap: 10px; align-items: center; width: 100%; padding: 4px; border: 0; border-radius: 6px; background: none; text-align: left; cursor: pointer }
-  #scans button:hover { background: light-dark(#f1f3f6, #23272e) }
-  #scans button[aria-current=true] { background: var(--chosen); font-weight: 600 }
-  #scans img { width: 36px; height: 48px; object-fit: cover; object-position: top; border-radius: 3px; flex: none }
+  /* Scan list: a column on a wide screen, a sheet on a phone */
+  #browse { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); background: var(--card) }
+  #browse header { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 0 16px }
+  .search { position: relative; margin: 4px 12px 8px }
+  .search svg { position: absolute; left: 10px; top: 50%; translate: 0 -50%; color: var(--muted) }
+  .search input { width: 100%; min-height: var(--target); padding: 0 10px 0 36px; border: 1px solid var(--line); border-radius: 8px; background: var(--page) }
+  #scans { overflow: auto; margin: 0; padding: 0 8px 12px; list-style: none; overscroll-behavior: contain }
+  .pick { display: flex; gap: 10px; align-items: center; width: 100%; padding: 4px; border: 0; border-radius: 8px; background: none; text-align: left }
+  .pick[aria-current=true] { background: var(--accent-soft); font-weight: 600 }
+  .pick img { width: 36px; height: 48px; object-fit: cover; object-position: top; border-radius: 4px; flex: none; background: var(--soft) }
 
-  main { overflow: auto; padding: 0 20px 80px }
-  .bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px 0; background: Canvas }
-  .bar label { display: flex; gap: 6px; align-items: center; color: var(--muted) }
-  .bar select { max-width: 230px; color: CanvasText }
-  .views { display: flex }
-  .views button { cursor: pointer; border-radius: 0; margin-left: -1px }
-  .views button:first-child { border-radius: 6px 0 0 6px }
-  .views button:last-child { border-radius: 0 6px 6px 0 }
-  .views button[aria-pressed=true] { background: var(--chosen); font-weight: 600 }
-  #amount { width: 140px }
-  #scan-select, .phone { display: none }
+  main { min-width: 0; overflow: auto; display: grid; grid-template: "top top" auto "stage side" 1fr / minmax(0, 1fr) 300px; gap: 0 20px; padding: 0 20px 20px }
+  #top { grid-area: top; position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 12px; padding: 8px 0; background: var(--page) }
+  #title { display: none }
+  #compare { display: flex; align-items: center; gap: 4px; min-width: 0 }
+  .choose { position: relative; display: flex; min-width: 0 }
+  .choose select { appearance: none; min-width: 0; width: 100%; min-height: var(--target); padding: 0 32px 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); text-overflow: ellipsis }
+  .choose svg { position: absolute; right: 10px; top: 50%; translate: 0 -50%; pointer-events: none; color: var(--muted) }
 
-  h2 { font-size: 16px; margin: 4px 0 0 }
-  p { margin: 2px 0 10px; color: var(--muted); max-width: 75ch }
+  .group { display: flex; padding: 3px; gap: 2px; border-radius: 10px; background: var(--soft) }
+  .group button { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: calc(var(--target) - 6px); padding: 0 10px; border: 0; border-radius: 7px; background: none; color: var(--muted) }
+  .group button[aria-pressed=true] { background: var(--card); color: CanvasText; font-weight: 600; box-shadow: 0 1px 2px rgb(0 0 0 / .18) }
+  #views { margin-left: auto }
 
-  #stage { position: relative; max-width: 900px; border: 1px solid var(--line); background: #888; touch-action: pan-y; user-select: none }
-  #stage.large { max-width: 1400px }
-  #stage figure { margin: 0; position: relative }
-  #stage img { display: block; width: 100%; height: auto }
-  #stage figcaption { position: absolute; top: 8px; padding: 2px 8px; border-radius: 4px; background: rgb(0 0 0 / .72); color: #fff; font-size: 12px }
-  #left figcaption { left: 8px }
-  #right figcaption { right: 8px }
-  #stage:not(.side) #right { position: absolute; inset: 0 }
-  #stage.slider { cursor: ew-resize }
-  #edge { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: #e0312e; pointer-events: none }
-  #stage.side { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: none; border: 0; background: none }
-  #stage .missing { display: none; aspect-ratio: 3 / 4; place-items: center; background: light-dark(#eceef1, #23272e); color: CanvasText }
-  #stage .gone .missing { display: grid }
-  #stage .gone img { display: none }
-  dialog { width: min(720px, calc(100vw - 32px)); border: 1px solid var(--line); border-radius: 10px; padding: 20px 24px }
+  #stage { grid-area: stage; align-self: start; justify-self: center; width: 100% }
+  #frame { position: relative; margin: 0 auto; max-width: min(100%, calc((100dvh - 84px) * var(--shape, .7))); border-radius: 6px; overflow: clip; background: var(--soft); box-shadow: 0 0 0 1px var(--line); touch-action: pan-y; user-select: none }
+  #frame.zoom { max-width: none; overflow: auto; max-height: calc(100dvh - 84px); touch-action: auto }
+  #frame.zoom #pair { width: 220% }
+  #pair { position: relative }
+  #pair figure { margin: 0; position: relative; aspect-ratio: var(--shape) }
+  #pair img { display: block; width: 100%; height: 100% }
+  #pair figure:not(.ready) img { visibility: hidden }
+  #pair:not(.side) #right { position: absolute; inset: 0 }
+  #pair.side { display: grid; grid-template-columns: 1fr 1fr; gap: 2px }
+  #frame.wide { max-width: min(100%, calc((100dvh - 84px) * var(--shape, .7) * 2)) }
+  #right { background: light-dark(#fff, #fff) }
+
+  .wait, .fail { position: absolute; inset: 0; display: none; place-content: center; justify-items: center; gap: 8px; padding: 12px; text-align: center; background-color: light-dark(#f4f2ee, #26292f); color: CanvasText }
+  figure:not(.ready, .failed, .none) .wait { display: grid }
+  figure.failed .fail, figure.none .fail { display: grid }
+  /* In the slider each half keeps its message in its own half */
+  .slider #left > :is(.wait, .fail) { right: calc(100% - var(--cut)) }
+  .slider #right > :is(.wait, .fail) { left: var(--cut) }
+  .wait::before { content: ""; width: 28px; height: 28px; border: 3px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: turn .9s linear infinite }
+  @keyframes turn { to { rotate: 1turn } }
+  @media (prefers-reduced-motion: reduce) { .wait::before { animation-duration: 4s } }
+  .fail button { display: inline-flex; gap: 6px; align-items: center; min-height: var(--target); padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--card) }
+  .none .fail button { display: none }
+
+  #edge { position: absolute; top: 0; bottom: 0; left: var(--cut); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .35); pointer-events: none }
+  #knob { position: sticky; top: calc(50% - 22px); display: grid; place-items: center; width: 44px; height: 44px; margin-left: -21px; border-radius: 50%; background: #fff; color: #222; box-shadow: 0 1px 5px rgb(0 0 0 / .45); pointer-events: auto; cursor: ew-resize; touch-action: none }
+  #edge[hidden] { display: none }
+  #amount { display: block; width: min(100%, 420px); min-height: var(--target); margin: 4px auto 0; accent-color: var(--accent) }
+  #amount[hidden] { display: none }
+  /* The knob stands in for it on a phone, and the keyboard and screen readers still need it */
+  #amount.unseen { position: absolute; width: 1px; min-height: 0; height: 1px; margin: 0; clip-path: inset(50%) }
+  #stage:has(#amount:focus-visible) #knob { outline: 3px solid var(--accent); outline-offset: 2px }
+
+  #side { grid-area: side; display: flex; flex-direction: column; gap: 16px; align-self: start; padding-bottom: 60px }
+  #side h2 { font-size: 16px }
+  .card { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card) }
+  .card .group button { flex: 1 }
+  #chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none }
+  #chips li { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 8px; border-radius: 999px; background: var(--soft) }
+  #chips svg { width: 16px; height: 16px }
+  #chips li.gap { background: var(--warn-soft); color: var(--warn) }
+  #chips li.gap span { text-decoration: line-through }
+  #gaps { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; color: var(--warn) }
+  #gaps li { display: flex; gap: 8px }
+  #facts { display: grid; gap: 2px }
+  .open-about { display: inline-flex; align-items: center; gap: 6px }
+
+  dialog { border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: CanvasText; padding: 0 }
   dialog::backdrop { background: rgb(0 0 0 / .45) }
-  dialog h2 { margin: 0 0 8px }
-  dialog h3 { font-size: 14px; margin: 16px 0 0 }
-  dialog p { color: CanvasText }
-  dialog form { float: right }
-  .plain { min-height: 32px; border: 1px solid var(--line); border-radius: 6px; background: Canvas; padding: 4px 12px; cursor: pointer }
-  dl { display: grid; grid-template-columns: max-content minmax(0, 60ch); gap: 4px 16px; margin: 16px 0 }
-  dt { color: var(--muted) }
-  dd { margin: 0 }
+  #about { width: min(680px, calc(100vw - 24px)); max-height: calc(100dvh - 48px) }
+  #about > header { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 20px; background: var(--card); border-bottom: 1px solid var(--line) }
+  #about > div { display: grid; gap: 14px; padding: 16px 20px 24px }
+  #about section { display: grid; gap: 4px }
 
+  .phone { display: none }
   @media (max-width: 800px) {
-    body { display: block; height: auto }
-    nav { display: none }
-    #scan-select { display: flex }
-    .phone { display: block; min-height: 44px }
-    main { overflow: visible; padding: 0 12px 80px }
-    .bar select { max-width: 60vw }
-    .bar select, .views button { min-height: 44px }
+    :root { --bar: calc(60px + env(safe-area-inset-bottom, 0px)) }
+    html { scroll-padding: 60px 0 var(--bar) }
+    body { display: block; height: auto; padding-bottom: var(--bar) }
+    .wideonly { display: none !important }
+    .phone { display: inline-grid }
+    readthedocs-flyout { display: none }
+
+    main { display: block; overflow: visible; padding: 0 }
+    #top { flex-wrap: wrap; gap: 0 4px; padding: 0 4px 6px; background: var(--card); border-bottom: 1px solid var(--line) }
+    #title { display: flex; flex: 1; align-items: center; gap: 4px; min-width: 0; min-height: 48px; padding: 0 8px; border: 0; border-radius: 8px; background: none; font-size: 16px; font-weight: 600; text-align: left }
+    #compare { flex: 1 0 100%; padding: 0 4px }
+    .choose { flex: 1 1 0 }
+    /* The name and version take a line each, as one line would cut the version off */
+    .choose select { min-height: 48px; color: transparent; font-size: 16px }
+    .choose option { color: CanvasText }
+    .chosen { position: absolute; inset: 0 26px 0 10px; align-content: center; line-height: 1.25; pointer-events: none }
+    .chosen > * { overflow: hidden; font-size: 14px; text-overflow: ellipsis; white-space: nowrap }
+    .chosen small { display: flex; align-items: center; gap: 4px; color: var(--muted); font-size: 12px }
+    .chosen s { overflow: hidden; color: var(--warn); text-overflow: ellipsis }
+    .chosen small svg { position: static; flex: none; width: 14px; height: 14px; translate: none; color: var(--warn) }
+    .choose svg { right: 6px }
+
+    #frame, #frame.wide { max-width: calc((100dvh - 120px - var(--bar)) * var(--shape)); border-radius: 0 }
+    #frame.zoom { max-width: none; max-height: calc(100dvh - 120px - var(--bar)) }
+    #frame.wide { max-width: 100% }
+    #amount { width: calc(100% - 32px) }
+    #side { padding: 14px 12px 24px; gap: 12px }
+
+    #dock { position: fixed; inset: auto 0 0; z-index: 4; display: flex; align-items: center; gap: 4px; padding: 6px max(6px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(6px, env(safe-area-inset-left, 0px)); background: var(--card); border-top: 1px solid var(--line) }
+    #dock .group { flex: 1; background: none; padding: 0 }
+    #dock .group button { flex: 1; flex-direction: column; gap: 1px; min-height: 48px; padding: 0 2px; font-size: 12px; line-height: 1.2 }
+    #dock .group button[aria-pressed=true] { background: var(--accent-soft); color: var(--accent); box-shadow: none }
+    #dock .icon { min-height: 48px }
+
+    #sheet { width: 100%; max-width: none; height: 86dvh; max-height: none; margin: auto 0 0; border: 0; border-radius: 16px 16px 0 0; overflow: hidden }
+    #sheet #browse { height: 100%; border: 0 }
+    #sheet #scans { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 4px; align-content: start; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)) }
+    #sheet .pick { flex-direction: column; gap: 4px; height: 100%; padding: 6px 4px; font-size: 12px; line-height: 1.3; text-align: center; justify-content: flex-start }
+    #sheet .pick img { width: 84px; height: 112px }
   }
 </style>
 </head>
 <body>
+<svg style="display:none">
+<!-- Icons from Lucide, ISC licence, see LUCIDE-LICENSE in the repository -->
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+  <symbol id="i-chevrons-left-right" viewBox="0 0 24 24"><path d="m9 7-5 5 5 5" /> <path d="m15 7 5 5-5 5" /></symbol>
+  <symbol id="i-arrow-left-right" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4" /> <path d="M4 7h16" /> <path d="m16 21 4-4-4-4" /> <path d="M20 17H4" /></symbol>
+  <symbol id="i-blend" viewBox="0 0 24 24"><circle cx="15" cy="9" r="7" /> <circle cx="9" cy="15" r="7" /></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol>
+  <symbol id="i-columns-2" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M12 3v18" /></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /></symbol>
+  <symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 18a6 6 0 0 0 0-12z" /></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></symbol>
+  <symbol id="i-droplets" viewBox="0 0 24 24"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05" /> <path d="M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97" /></symbol>
+  <symbol id="i-scan-line" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <path d="M7 12h10" /></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol>
+  <symbol id="i-spline" viewBox="0 0 24 24"><circle cx="19" cy="5" r="2" /> <circle cx="5" cy="19" r="2" /> <path d="M5 17A12 12 0 0 1 17 5" /></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-wand-sparkles" viewBox="0 0 24 24"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" /> <path d="m14 7 3 3" /> <path d="M5 6v4" /> <path d="M19 14v4" /> <path d="M10 2v2" /> <path d="M7 8H3" /> <path d="M21 16h-4" /> <path d="M11 3H9" /></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4" /> <path d="M3.34 19a10 10 0 1 1 17.32 0" /></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M4.929 4.929 19.07 19.071" /></symbol>
+  <symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="11" x2="11" y1="8" y2="14" /> <line x1="8" x2="14" y1="11" y2="11" /></symbol>
+  <symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /></symbol>
+</svg>
 
-<nav aria-label="Scans">
+<nav id="browse" aria-label="Scans">
   <header>
-    <h1>Scan results</h1>
-    <button class="plain open-about">About</button>
-    <input id="filter" type="search" placeholder="Filter by name or tag" aria-label="Filter scans by name or tag">
+    <h1>Book scan results</h1>
+    <button class="icon open-about wideonly" aria-label="About these results"><svg class="i"><use href="#i-info"/></svg></button>
+    <button class="icon phone" id="close-sheet" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
   </header>
+  <div class="search"><svg class="i"><use href="#i-search"/></svg><input id="filter" type="search" placeholder="Name, language or tag" aria-label="Filter scans"></div>
   <ul id="scans"></ul>
 </nav>
 
 <main>
-  <div class="bar">
-    <label id="scan-select">Scan <select id="scan"></select></label>
-    <label>Left <select id="a"></select></label>
-    <label>Right <select id="b"></select></label>
-    <div class="views" role="group" aria-label="View">
-      <button data-view="slider">Slider</button>
-      <button data-view="fade">Fade</button>
-      <button data-view="overlay">Overlay</button>
-      <button data-view="side">Side by side</button>
+  <div id="top">
+    <button id="title" aria-haspopup="dialog"><span></span><svg class="i"><use href="#i-chevron-down"/></svg></button>
+    <button class="icon phone" id="zoom-phone" aria-label="Zoom in" aria-pressed="false"><svg class="i"><use href="#i-zoom-in"/></svg></button>
+    <button class="icon open-about phone" aria-label="About these results"><svg class="i"><use href="#i-info"/></svg></button>
+    <div id="compare">
+      <span class="choose"><select id="a" aria-label="Left picture"></select><span class="chosen phone" aria-hidden="true"><b></b><small></small></span><svg class="i"><use href="#i-chevron-down"/></svg></span>
+      <button class="icon" id="swap" aria-label="Swap the pictures"><svg class="i"><use href="#i-arrow-left-right"/></svg></button>
+      <span class="choose"><select id="b" aria-label="Right picture"></select><span class="chosen phone" aria-hidden="true"><b></b><small></small></span><svg class="i"><use href="#i-chevron-down"/></svg></span>
+    </div>
+    <div id="views" class="group wideonly" role="group" aria-label="View"></div>
+    <button class="icon wideonly" id="zoom-wide" aria-label="Zoom in" aria-pressed="false"><svg class="i"><use href="#i-zoom-in"/></svg></button>
+  </div>
+
+  <div id="stage">
+    <div id="frame">
+      <div id="pair">
+        <figure id="left"><img alt="" fetchpriority="high"><div class="wait">Loading</div><div class="fail"><span></span><button><svg class="i"><use href="#i-rotate-ccw"/></svg>Try again</button></div></figure>
+        <figure id="right"><img alt="" fetchpriority="high"><div class="wait">Loading</div><div class="fail"><span></span><button><svg class="i"><use href="#i-rotate-ccw"/></svg>Try again</button></div></figure>
+        <div id="edge"><div id="knob"><svg class="i"><use href="#i-chevrons-left-right"/></svg></div></div>
+      </div>
     </div>
     <input id="amount" type="range" value="50" aria-label="Share of the right picture">
-    <label><input id="large" type="checkbox"> Large</label>
-    <button class="plain open-about phone">About</button>
   </div>
-  <h2 id="name"></h2>
-  <p id="exercises"></p>
-  <div id="stage">
-    <figure id="left"><img alt=""><div class="missing">No page from this program</div><figcaption></figcaption></figure>
-    <figure id="right"><img alt=""><div class="missing">No page from this program</div><figcaption></figcaption></figure>
-    <div id="edge"></div>
+
+  <div id="side">
+    <div>
+      <h2 id="name" class="wideonly"></h2>
+      <p id="exercises" class="muted"></p>
+    </div>
+    <div class="card">
+      <div class="group" role="group" aria-label="Settings">
+        <button data-run="tuned"><svg class="i"><use href="#i-wand-sparkles"/></svg>Tuned</button>
+        <button data-run="auto"><svg class="i"><use href="#i-gauge"/></svg>Automatic</button>
+      </div>
+      <p id="why"></p>
+      <ul id="chips"></ul>
+      <ul id="gaps"></ul>
+    </div>
+    <div id="facts" class="muted"></div>
   </div>
-  <dl id="facts"></dl>
+
+  <div id="dock" class="phone" style="display:none">
+    <button class="icon" id="back" aria-label="Previous scan"><svg class="i"><use href="#i-chevron-left"/></svg></button>
+    <div id="views-phone" class="group" role="group" aria-label="View"></div>
+    <button class="icon" id="next" aria-label="Next scan"><svg class="i"><use href="#i-chevron-right"/></svg></button>
+  </div>
 </main>
 
+<dialog id="sheet" aria-label="Choose a scan" closedby="any"></dialog>
+
 <dialog id="about" aria-labelledby="about-title" closedby="any">
-  <form method="dialog"><button class="plain">Close</button></form>
-  <h2 id="about-title">How these results are made</h2>
-  <p>Every program gets the same scans and the same settings, and nobody corrects a page by hand. A bad split, a missed line or a wrong angle is what the program did on its own.</p>
-  <p>Dewarping is on for every page, because a program should know when to leave a flat page alone. Some bend flat pages, and that shows here too.</p>
-  <h3>Scans</h3>
-  <p>Each scan is turned upright and saved as a TIFF at 300 to 600 dpi. Large scans are shrunk by a whole factor.</p>
-  <div id="methods"></div>
-  <h3>Pictures</h3>
-  <p>Each finished page is scaled by its dpi and moved to where it fits the scan best. It is never turned or stretched, so a wrong angle shows as a slant and a flattened curve no longer covers the curve in the scan. A page that is nearly blank or solid black is centred.</p>
-  <p>The pictures here are 1200 pixels wide. Small specks and rough letter edges are easier to judge in the full pages, which you can make by running the program on the <a href="https://github.com/adehad/book-scan-samples">scans</a>.</p>
+  <header><h2 id="about-title">How these results are made</h2><form method="dialog"><button class="icon" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></form></header>
+  <div>
+    <section><h3>Tuned</h3><p>Each scan has its own settings, picked the way a person using the program would: colour for a cloth cover, mixed for a page with a photograph, dewarping only for a curled page. Every program gets the same settings. They are in <a href="https://github.com/adehad/book-scan-samples/blob/main/settings.json">settings.json</a>.</p><p>A setting that a program doesn't have, or that did nothing on this page, is crossed out with what happened instead. The programs find the edges of the text on their own, so a lost margin note or a cut heading is a miss by that program. In the program you would drag the box to fix it.</p></section>
+    <section><h3>Automatic</h3><p>Every page is black and white with automatic oblique and dewarping on, and nobody corrects it. This shows what a program decides on its own, mistakes included.</p></section>
+    <section><h3>Scans</h3><p>Each scan is turned upright and saved as a TIFF at 300 to 600 dpi. Large scans are shrunk by a whole factor.</p></section>
+    <div id="methods" style="display:grid;gap:14px"></div>
+    <section><h3>Pictures</h3><p>Each finished page is scaled by its dpi and moved to where it fits the scan best. It is never turned or stretched, so a wrong angle shows as a slant and a flattened curve no longer covers the curve in the scan. A page that is nearly blank or solid black is centred.</p><p>The pictures are at most 1200 pixels wide. To judge small specks and letter edges, run the program on the <a href="https://github.com/adehad/book-scan-samples">scans</a>.</p></section>
+  </div>
 </dialog>
 
 <script type="module">
-  const askedHash = location.hash.slice(1);
   const $ = (id) => document.getElementById(id);
+  const all = (selector) => document.querySelectorAll(selector);
+  const phone = matchMedia("(max-width: 800px)");
+  const askedHash = location.hash.slice(1);
   const data = await (await fetch("data.json")).json();
-  const state = { scan: data.scans[0].key, a: "source", b: "scantailor", view: "slider", ...Object.fromEntries(new URLSearchParams(location.hash.slice(1))) };
-  const pictures = new Map([["source", { name: "Source scan", folder: "img/source" }]]);
-  for (const program of data.programs) pictures.set(program.id, { ...program, folder: `img/${program.id}` });
+  const state = { scan: data.scans[0].key, a: "source", b: "scantailor", view: "slider", run: "tuned", ...Object.fromEntries(new URLSearchParams(askedHash)) };
+  const VIEWS = [["slider", "Slider", "chevrons-left-right"], ["fade", "Fade", "blend"], ["overlay", "Overlay", "layers"], ["side", "Side", "columns-2"]];
+  const pictures = new Map([["source", { name: "Source scan", short: "Source scan" }]]);
+  for (const program of data.programs) pictures.set(program.id, { ...program, base: "", folder: program.id, scans: new Map(data.scans.map((scan) => [scan.key, scan])) });
 
   const element = (tag, properties = {}, ...children) => {
     const made = Object.assign(document.createElement(tag), properties);
@@ -147,21 +278,29 @@
     return made;
   };
   const link = (text, href) => element("a", { textContent: text, href });
+  const icon = (name) => {
+    const made = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    made.setAttribute("class", "i");
+    made.innerHTML = `<use href="#i-${name}"/>`;
+    return made;
+  };
+  const label = (key) => key[0].toUpperCase() + key.slice(1).replaceAll("-", " ");
+  const current = () => data.scans.find((scan) => scan.key === state.scan) ?? data.scans[0];
 
   function fillPickers() {
     for (const side of ["a", "b"]) {
-      $(side).replaceChildren(...[...pictures].map(([id, picture]) => new Option(picture.name, id)));
       if (!pictures.has(state[side])) state[side] = side === "a" ? "source" : "scantailor";
+      $(side).replaceChildren(...[...pictures].map(([id, picture]) => new Option(picture.short, id)));
       $(side).value = state[side];
     }
   }
 
   function listScans() {
     const wanted = $("filter").value.trim().toLowerCase();
-    const shown = data.scans.filter((scan) => `${scan.key} ${scan.tags.join(" ")}`.includes(wanted));
+    const shown = data.scans.filter((scan) => `${scan.key} ${scan.tags.join(" ")} ${scan.title}`.replaceAll("-", " ").toLowerCase().includes(wanted.replaceAll("-", " ")));
     $("scans").replaceChildren(...shown.map((scan) => {
-      const button = element("button", { onclick: () => change({ scan: scan.key }) },
-        element("img", { src: `img/thumbnail/${scan.key}.webp`, alt: "", loading: "lazy" }), scan.key);
+      const button = element("button", { className: "pick", onclick: () => { change({ scan: scan.key }); $("sheet").close(); } },
+        element("img", { src: `img/thumbnail/${scan.key}.webp`, alt: "", loading: "lazy" }), label(scan.key));
       button.dataset.key = scan.key;
       return element("li", {}, button);
     }));
@@ -169,104 +308,206 @@
   }
 
   function markScan() {
-    for (const button of $("scans").querySelectorAll("button")) button.setAttribute("aria-current", button.dataset.key === state.scan);
-    $("scan").value = state.scan;
+    for (const button of all(".pick")) button.setAttribute("aria-current", button.dataset.key === state.scan);
   }
 
-  function showPicture(figure, id, height) {
+  function address(id, key, small) {
     const picture = pictures.get(id);
-    const image = figure.querySelector("img");
-    image.width = data.width;
-    image.height = height;
-    image.alt = `${state.scan}, ${picture.name}`;
-    image.onerror = () => figure.classList.add("gone");
-    figure.classList.remove("gone");
-    image.src = `${picture.folder}/${state.scan}.webp`;
-    figure.querySelector("figcaption").textContent = picture.name;
+    const folder = id === "source" ? "img/source" : `${picture.base}img/${state.run}/${picture.folder}`;
+    return `${folder}/${small ? "small/" : ""}${key}.webp`;
+  }
+
+  // The old picture goes away at once, so a slow connection never shows one scan's result under another's name.
+  function showPicture(figure, id, scan) {
+    const picture = pictures.get(id);
+    const old = figure.querySelector("img");
+    const wanted = address(id, scan.key);
+    if (old.dataset.wanted === wanted && !figure.classList.contains("failed")) return;
+    const image = element("img", { alt: `${label(scan.key)}, ${picture.name}`, decoding: "async", fetchPriority: "high" });
+    image.dataset.wanted = wanted;
+    old.replaceWith(image);
+    figure.className = "";
+    if (id !== "source" && picture.scans && !picture.scans.get(scan.key)?.made[state.run].includes(picture.folder)) {
+      figure.className = "none";
+      figure.querySelector(".fail span").textContent = `${picture.short} made no page here`;
+      return;
+    }
+    image.onload = () => figure.className = "ready";
+    image.onerror = () => {
+      figure.className = "failed";
+      figure.querySelector(".fail span").textContent = "This picture didn't load";
+    };
+    image.sizes = `${Math.round($("pair").clientWidth / (state.view === "side" ? 2 : 1)) || 400}px`;
+    image.srcset = `${address(id, scan.key, true)} ${data.small}w, ${wanted} ${data.width}w`;
+    image.src = wanted;
   }
 
   function applyView() {
     const share = Number($("amount").value);
     const right = $("right");
-    $("stage").className = `${state.view}${$("large").checked ? " large" : ""}`;
+    $("pair").className = state.view;
+    $("frame").classList.toggle("wide", state.view === "side");
+    $("pair").style.setProperty("--cut", `${100 - share}%`);
     right.style.clipPath = state.view === "slider" ? `inset(0 0 0 ${100 - share}%)` : "";
     right.style.opacity = state.view === "fade" || state.view === "overlay" ? share / 100 : 1;
     right.style.mixBlendMode = state.view === "overlay" ? "multiply" : "";
-    $("edge").style.left = `${100 - share}%`;
     $("edge").hidden = state.view !== "slider";
-    $("amount").style.visibility = state.view === "side" ? "hidden" : "";
-    for (const button of document.querySelectorAll("[data-view]")) button.setAttribute("aria-pressed", button.dataset.view === state.view);
+    $("amount").hidden = state.view === "side";
+    $("amount").classList.toggle("unseen", state.view === "slider" && phone.matches);
+    for (const button of all("[data-view]")) button.setAttribute("aria-pressed", button.dataset.view === state.view);
+    for (const button of all("[data-run]")) button.setAttribute("aria-pressed", button.dataset.run === state.run);
+  }
+
+  // The settings that had no effect on this page in the given program.
+  function describeGaps(id, scan) {
+    const picture = pictures.get(id);
+    const found = picture.scans?.get(scan.key)?.gaps[state.run][picture.folder] ?? {};
+    return scan.settings[state.run].filter((setting) => found[setting.id]).map((setting) => ({ ...setting, text: `${picture.short} ${found[setting.id]}` }));
   }
 
   function describe(scan) {
-    $("name").textContent = scan.key;
+    $("name").textContent = $("title").firstElementChild.textContent = label(scan.key);
     $("exercises").textContent = scan.exercises;
-    const rows = [["Book", element("span", {}, link(scan.title, scan.item), scan.year ? `, ${scan.year}` : "")], ["Rights", scan.rights]];
-    for (const id of new Set([state.a, state.b])) {
-      const picture = pictures.get(id);
-      if (picture.url) rows.push([element("span", {}, link(picture.name, picture.url)), picture.settings]);
-    }
-    $("facts").replaceChildren(...rows.flatMap(([term, text]) => [element("dt", {}, term), element("dd", {}, text)]));
+    const settings = scan.settings[state.run];
+    $("why").textContent = state.run === "tuned" ? scan.why : "The same settings on every page, with nothing picked by hand.";
+    const gaps = [...new Set([state.a, state.b])].flatMap((id) => describeGaps(id, scan));
+    const missing = new Set(gaps.map((gap) => gap.id));
+    $("chips").replaceChildren(...settings.map((setting) => element("li", { className: missing.has(setting.id) ? "gap" : "" }, icon(missing.has(setting.id) ? "ban" : setting.icon), element("span", { textContent: setting.label }))));
+    $("gaps").replaceChildren(...gaps.map((gap) => element("li", {}, icon("ban"), element("span", { textContent: gap.text }))));
+    $("facts").replaceChildren(
+      element("span", {}, link(scan.title, scan.item), scan.year ? `, ${scan.year}` : ""),
+      element("span", { textContent: scan.rights }));
+  }
+
+  // Another release says in its own data which pages it made and which settings had no effect.
+  async function learn(id) {
+    const picture = pictures.get(id);
+    if (!picture.base || picture.asked) return;
+    picture.asked = true;
+    const answer = await fetch(`${picture.base}data.json`);
+    if (!answer.ok) return;
+    picture.scans = new Map((await answer.json()).scans.map((scan) => [scan.key, scan]));
+    change();
   }
 
   function change(values = {}) {
     Object.assign(state, values);
-    const scan = data.scans.find((one) => one.key === state.scan) ?? data.scans[0];
+    const scan = current();
     state.scan = scan.key;
-    showPicture($("left"), state.a, scan.height);
-    showPicture($("right"), state.b, scan.height);
+    $("frame").style.setProperty("--shape", data.width / scan.height);
+    applyView();
+    showPicture($("left"), state.a, scan);
+    showPicture($("right"), state.b, scan);
     describe(scan);
     markScan();
-    applyView();
+    learn(state.a);
+    learn(state.b);
+    $("a").value = state.a;
+    $("b").value = state.b;
+    for (const side of ["a", "b"]) {
+      const lost = describeGaps(state[side], scan)[0];
+      const [, name, version] = pictures.get(state[side]).short.match(/^(.*?)(?: (\d.*))?$/);
+      const [first, second] = $(side).parentElement.querySelector(".chosen").children;
+      first.textContent = name;
+      second.replaceChildren(version ?? "Before", ...(lost ? [icon("ban"), element("s", { textContent: lost.label })] : []));
+    }
     history.replaceState(null, "", `#${new URLSearchParams(state)}`);
+  }
+
+  function step(by) {
+    const at = data.scans.indexOf(current());
+    change({ scan: data.scans[(at + by + data.scans.length) % data.scans.length].key });
+  }
+
+  function zoom() {
+    const on = $("frame").classList.toggle("zoom");
+    for (const button of [$("zoom-phone"), $("zoom-wide")]) button.setAttribute("aria-pressed", on);
+    if (on) $("frame").scrollLeft = ($("frame").scrollWidth - $("frame").clientWidth) / 2;
   }
 
   function drag(event) {
     if (state.view !== "slider" || !(event.buttons & 1)) return;
-    const box = $("stage").getBoundingClientRect();
+    if ($("frame").classList.contains("zoom") && !event.target.closest("#knob") && event.currentTarget !== $("knob")) return;
+    const box = $("pair").getBoundingClientRect();
     $("amount").value = 100 - (100 * (event.clientX - box.left)) / box.width;
     applyView();
   }
 
-  $("methods").replaceChildren(...data.programs.flatMap((program) => [
-    element("h3", {}, link(program.name, program.url)),
-    element("p", {}, `${program.method} ${program.settings}`),
-  ]));
-  for (const button of document.querySelectorAll(".open-about")) button.addEventListener("click", () => $("about").showModal());
-  $("stage").addEventListener("pointerdown", (event) => { $("stage").setPointerCapture(event.pointerId); drag(event); });
-  $("stage").addEventListener("pointermove", drag);
-  $("stage").addEventListener("dragstart", (event) => event.preventDefault());
-  $("amount").addEventListener("input", applyView);
-  $("large").addEventListener("change", applyView);
-  $("filter").addEventListener("input", listScans);
-  $("scan").addEventListener("change", () => change({ scan: $("scan").value }));
+  function placeList() {
+    if (phone.matches) $("sheet").append($("browse"));
+    else { $("sheet").close(); document.body.prepend($("browse")); }
+    $("dock").style.display = phone.matches ? "" : "none";
+    $("dock").classList.toggle("phone", !phone.matches);
+    applyView();
+  }
+
+  for (const holder of [$("views"), $("views-phone")]) {
+    holder.append(...VIEWS.map(([id, text, name]) => {
+      const button = element("button", { onclick: () => change({ view: id }) }, icon(name), text);
+      button.dataset.view = id;
+      return button;
+    }));
+  }
+  $("methods").replaceChildren(...data.programs.map((program) => element("section", {}, element("h3", {}, link(program.name, program.url)), element("p", { textContent: program.method }))));
+
+  for (const button of all(".open-about")) button.addEventListener("click", () => $("about").showModal());
+  for (const button of all("[data-run]")) button.addEventListener("click", () => change({ run: button.dataset.run }));
+  for (const button of all(".fail button")) button.addEventListener("click", () => change());
   for (const side of ["a", "b"]) $(side).addEventListener("change", () => change({ [side]: $(side).value }));
-  for (const button of document.querySelectorAll("[data-view]")) button.addEventListener("click", () => change({ view: button.dataset.view }));
+  $("swap").addEventListener("click", () => change({ a: state.b, b: state.a }));
+  $("title").addEventListener("click", () => {
+    $("sheet").showModal();
+    $("scans").querySelector("[aria-current=true]")?.scrollIntoView({ block: "center" });
+  });
+  $("close-sheet").addEventListener("click", () => $("sheet").close());
+  $("back").addEventListener("click", () => step(-1));
+  $("next").addEventListener("click", () => step(1));
+  $("zoom-phone").addEventListener("click", zoom);
+  $("zoom-wide").addEventListener("click", zoom);
+  $("filter").addEventListener("input", listScans);
+  $("amount").addEventListener("input", applyView);
+  $("pair").addEventListener("pointerdown", (event) => {
+    if (event.target.closest("button")) return;
+    if (event.pointerType === "mouse" || event.target.closest("#knob")) event.target.setPointerCapture(event.pointerId);
+    drag(event);
+  });
+  $("pair").addEventListener("pointermove", drag);
+  $("pair").addEventListener("dragstart", (event) => event.preventDefault());
+  addEventListener("keydown", (event) => {
+    if (event.target.closest("input, select, dialog") || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.key === "ArrowLeft") step(-1);
+    if (event.key === "ArrowRight") step(1);
+  });
+  phone.addEventListener("change", placeList);
+  addEventListener("hashchange", () => change(Object.fromEntries(new URLSearchParams(location.hash.slice(1)))));
+
+  // Safari has no closedby, so a tap outside is checked by hand.
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    for (const dialog of all("dialog")) dialog.addEventListener("click", (event) => {
+      const box = dialog.getBoundingClientRect();
+      const inside = event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
+      if (event.target === dialog && !inside) dialog.close();
+    });
+  }
 
   // Read the Docs serves every version from one host, so other releases' pictures load straight from their own pages.
-  function addOtherReleases({ versions }) {
-    for (const version of versions.active.filter((one) => /^v\d/.test(one.slug) && one.slug !== data.release)) {
-      const page = version.urls.documentation;
-      pictures.set(version.slug, {
-        name: `adehad/py-scantailor ${version.slug}`,
-        folder: new URL("img/scantailor", page).pathname,
-        url: page,
-        settings: data.programs[0].settings,
-      });
+  async function addOtherReleases({ versions }) {
+    const others = versions.active.filter((one) => /^v\d/.test(one.slug) && one.slug !== data.release);
+    for (const version of others) {
+      pictures.set(version.slug, { name: `adehad/py-scantailor ${version.slug}`, short: `py-scantailor ${version.slug.slice(1)}`, base: new URL(version.urls.documentation).pathname, folder: "scantailor" });
     }
-    // A link can name a release that was not in the pickers until now.
+    const asked = new URLSearchParams(askedHash);
     for (const side of ["a", "b"]) {
-      const asked = new URLSearchParams(askedHash).get(side);
-      if (asked === data.release) state[side] = "scantailor";
-      else if (pictures.has(asked)) state[side] = asked;
+      if (asked.get(side) === data.release) state[side] = "scantailor";
+      else if (pictures.has(asked.get(side))) state[side] = asked.get(side);
     }
     fillPickers();
     change();
   }
 
-  $("scan").replaceChildren(...data.scans.map((scan) => new Option(scan.key)));
   fillPickers();
   listScans();
+  placeList();
   change();
   // The event may have fired while data.json was loading.
   if (window.ReadTheDocsEventData) addOtherReleases(window.ReadTheDocsEventData.data());
