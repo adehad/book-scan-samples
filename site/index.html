@@ -245,7 +245,7 @@
 
   // Read the Docs serves every version from one host, so other releases' pictures load straight from their own pages.
   function addOtherReleases({ versions }) {
-    for (const version of versions.active.filter((one) => /^v\d/.test(one.slug) && one.slug !== versions.current.slug)) {
+    for (const version of versions.active.filter((one) => /^v\d/.test(one.slug) && one.slug !== data.release)) {
       const page = version.urls.documentation;
       pictures.set(version.slug, {
         name: `adehad/py-scantailor ${version.slug}`,
@@ -254,10 +254,14 @@
         settings: data.programs[0].settings,
       });
     }
-    const asked = new URLSearchParams(askedHash);
+    // A link can name a release that was not in the pickers until now.
+    for (const side of ["a", "b"]) {
+      const asked = new URLSearchParams(askedHash).get(side);
+      if (asked === data.release) state[side] = "scantailor";
+      else if (pictures.has(asked)) state[side] = asked;
+    }
     fillPickers();
-    if (pictures.has(asked.get("a")) || pictures.has(asked.get("b"))) change({ a: asked.get("a") ?? state.a, b: asked.get("b") ?? state.b });
-    fillPickers();
+    change();
   }
 
   $("scan").replaceChildren(...data.scans.map((scan) => new Option(scan.key)));
